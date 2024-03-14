@@ -1,29 +1,28 @@
 import React from "react";
+import AccountCircle from "../assets/images/accountCircle.png";
+import PersonAdd from "../assets/images/PersonAdd.png";
+import DarkMode from "../assets/images/dark_mode.svg";
+import GroupAdd from "../assets/images/groupAdd.png";
+import "./mainPart.css";
 
 function SideBar(){
     return(
         <div className="sideBar">
-            <div className="sideBar-header"></div>
-            <div>
-                <IconButton>
-
-                </IconButton>
+            <div className="sideBar-header">
+                <div className="profileButton">
+                    <a href="#"><img src={AccountCircle} alt="Profile"/></a>
+                </div>
+                <div className="addButton">
+                    <a href="#"><img src={PersonAdd} alt="Person hinzufügen"/></a>
+                    <a href="#" ><img src={GroupAdd} alt="Gruppe Hinzufügen "/></a>
+                    <a href="#"><img src={DarkMode} alt="Dark Mode"/></a>
+                </div>
             </div>
-            <div>
-                <IconButton>
 
-                </IconButton>
-                <IconButton>
-
-                </IconButton>
-                <IconButton>
-
-                </IconButton>
-            </div>
             <div className="sideBar-searchBar"></div>
             <div className="sideBar-lastChat"></div>
         </div>
-    )
+    );
 }
 
 export default SideBar;
