@@ -22,11 +22,6 @@ function SideBar(){
         {
             name:"Test3",
             lastMessage:"latest message3",
-            timeStamp:"today",
-        },
-        {
-            name:"Test4",
-            lastMessage:"latest message4",
             timeStamp:"yesterday",
         },
     ]);
