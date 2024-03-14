@@ -1,0 +1,6 @@
+.mainPart{
+    background-color: azure;
+    height: 90vh; /*viewport height*/
+    width: 90vw; /*viewport width*/
+    border-radius: 40px;
+}
