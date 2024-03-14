@@ -189,11 +189,14 @@
 }
 
 .conversationLastMessage{
-
+    font-family: "Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
 }
 
 .conversationTimestamp{
-
+    font-family: "Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    font-size: 0.75rem;
+    color: rgba(0,0,0,0.54);
+    justify-self: flex-end;
 }
 
 .chatArea{

@@ -54,7 +54,7 @@ function SideBar(){
             </div>
             <div className="sideBar-lastChat">
                 {conversations.map((conversation,index)=> (
-                    <ConversationContainer key={index} props={conversation}/>
+                    <ConversationContainer key={index} {...conversation}/>
             ))}
             </div>
         </div>
