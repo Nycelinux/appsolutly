@@ -1,6 +1,37 @@
 .mainPart{
+    margin-top: 20px;
     background-color: azure;
     height: 90vh; /*viewport height*/
     width: 90vw; /*viewport width*/
     border-radius: 40px;
+}
+
+.sideBar{
+    flex: 0.3;
+    border-top-left-radius: 40px;
+    border-bottom-left-radius: 40px;
+}
+
+
+.sideBar-header{
+    background-color: #e7f1f1;
+    border-radius: 40px;
+    padding: 10px 5px;
+    display: flex;
+    justify-content: space-around;
+    margin: 10px;
+}
+
+.sideBar-searchBar{
+
+}
+
+.sideBar-lastChat{
+
+}
+
+.chatArea{
+    flex: 0.7;
+    background-color: aquamarine;
+
 }
