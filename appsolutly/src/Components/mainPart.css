@@ -113,15 +113,43 @@
 
 
 .sideBar-searchBar{
+    background-color: #e7f1f1;
+    border-radius: 40px;
+    margin: 10px;
+    display: flex;
+    align-items: center;
+}
+.searchIcon{
+    flex: 0.1;
+    padding-left: 15%;
+}
 
+.inputSearch{
+    flex: 0.8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.inputSearch input{
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 2px;
+    box-sizing: border-box;
 }
 
 .sideBar-lastChat{
-
+    background-color: #e7f1f1;
+    border-radius: 40px;
+    padding: 10px 5px;
+    margin: 10px;
+    display: flex;
 }
 
 .chatArea{
     flex: 0.7;
     background-color: aquamarine;
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
 
 }

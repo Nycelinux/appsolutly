@@ -3,6 +3,7 @@ import AccountCircle from "../assets/images/accountCircle.png";
 import PersonAdd from "../assets/images/PersonAdd.png";
 import DarkMode from "../assets/images/dark_mode.svg";
 import GroupAdd from "../assets/images/groupAdd.png";
+import SearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
 
 function SideBar(){
@@ -19,7 +20,14 @@ function SideBar(){
                 </div>
             </div>
 
-            <div className="sideBar-searchBar"></div>
+            <div className="sideBar-searchBar">
+                <div className="searchIcon">
+                    <img src={SearchIcon} alt="Search"/>
+                </div>
+                <div className="inputSearch">
+                    <input placeholder="search"/>
+                </div>
+            </div>
             <div className="sideBar-lastChat"></div>
         </div>
     );
