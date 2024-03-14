@@ -5,6 +5,7 @@ import DarkMode from "../assets/images/dark_mode.svg";
 import GroupAdd from "../assets/images/groupAdd.png";
 import SearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
+import ConversationContainer from "./conversationContainer";
 
 function SideBar(){
     return(
@@ -29,6 +30,7 @@ function SideBar(){
                 </div>
             </div>
             <div className="sideBar-lastChat">conversation</div>
+            <ConversationContainer/>
         </div>
     );
 }
