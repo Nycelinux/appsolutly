@@ -28,7 +28,7 @@ function SideBar(){
                     <input placeholder="search"/>
                 </div>
             </div>
-            <div className="sideBar-lastChat"></div>
+            <div className="sideBar-lastChat">conversation</div>
         </div>
     );
 }

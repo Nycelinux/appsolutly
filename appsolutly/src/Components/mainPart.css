@@ -9,8 +9,11 @@
 
 .sideBar{
     flex: 0.3;
+    display: flex;
+    flex-direction: column;
     border-top-left-radius: 40px;
     border-bottom-left-radius: 40px;
+
 }
 
 
@@ -122,12 +125,15 @@
 .searchIcon{
     flex: 0.1;
     padding-left: 15%;
+    padding-top: 5px;
 }
 
 .inputSearch{
     flex: 0.8;
     border-radius: 20px;
     overflow: hidden;
+    padding-bottom: 5px;
+
 }
 
 .inputSearch input{
@@ -141,9 +147,11 @@
 .sideBar-lastChat{
     background-color: #e7f1f1;
     border-radius: 40px;
-    padding: 10px 5px;
+    padding-left: 15%;
+    padding-top: 5px;
     margin: 10px;
     display: flex;
+    flex: 1;
 }
 
 .chatArea{
