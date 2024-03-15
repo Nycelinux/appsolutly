@@ -3,6 +3,7 @@ import "./mainPart.css";
 import SideBar from "./sideBar";
 import ChatArea from "./chatArea";
 import ConversationsContainer from "./conversationContainer";
+import LandingPage from "./LandingPage";
 
 function MainPart(){
     const [conversations, setConversations]=useState([
@@ -28,6 +29,7 @@ function MainPart(){
     return(
         <div className="mainPart">
             <SideBar conversations={conversations}/>
+            <LandingPage/>
 
         </div>
     )

@@ -4,7 +4,7 @@ import Send from "../assets/images/send.png";
 import MyMessage from "./myMessage";
 import OtherMessage from "./otherMessage";
 import "./mainPart.css";
-
+import ConversationContainer from "./conversationContainer";
 function ChatArea(props){
     return(
         <div className="chatArea">
