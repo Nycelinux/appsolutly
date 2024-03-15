@@ -1,11 +1,38 @@
 import React from "react";
+import Delete from "../assets/images/deleteIcon.svg";
+import Send from "../assets/images/send.png";
+import MyMessage from "./myMessage";
+import OtherMessage from "./otherMessage";
+import "./mainPart.css";
 
-
-function ChatArea(){
+function ChatArea(props){
     return(
         <div className="chatArea">
-            ChatArea
+            <div className="chatAreaHeader">
+                <p className="conversationIcon">{props.name[0]}</p>
+                <div className="chatAreaHeaderText">
+                    <p className="conversationTitle">{props.name}</p>
+                    <p className="conversationTimestamp">{props.timestamp}</p>
+                </div>
+                <div className="deleteButton">
+                    <a href="#"><img src={Delete} alt="Delete"/></a>
+                </div>
+            </div>
+
+            <div className="chatAreaMessages">
+                <MyMessage/>
+                <OtherMessage/>
+                <MyMessage/>
+                <OtherMessage/>
+            </div>
+            <div className="chatAreaTextInput">
+                <input placeholder="Type a message..."/>
+                <div className="sendButton">
+                    <a href="#"><img src={Delete} alt="Delete"/></a>
+                </div>
+            </div>
         </div>
+
     )
 }
 
