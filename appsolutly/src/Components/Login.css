@@ -1,0 +1,20 @@
+.LoginContainer{
+
+}
+
+.LoginImageContainer{
+
+
+}
+
+.LoginBox{
+    flex: 0.7;
+    background-color: white;
+    border-radius: 20px;
+    margin:10px ;
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    color: lightgrey;
+    font-weight: bolder;
+    flex-direction: column;
+    gap: 10px;
+}
