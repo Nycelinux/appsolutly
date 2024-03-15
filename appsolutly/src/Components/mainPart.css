@@ -274,7 +274,26 @@
 
 
 
+.myMessage{
+    flex: 1;
+    background-color: white;
+    padding: 10px 10px;
+    margin: 10px;
+    border-radius: 40px;
+}
 
+.otherMessage{
+
+}
+
+.otherTextContent{
+    background-color: white;
+    padding: 10px 10px;
+    margin: 10px;
+    border-radius: 40px;
+    display: flex;
+    width: max-content;
+}
 
 
 
@@ -284,6 +303,13 @@
     padding: 10px 10px;
     margin: 10px;
     border-radius: 40px;
+    overflow: scroll;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.chatAreaMessages::-webkit-scrollbar{
+    display: none;
 }
 
 .chatAreaTextInput{
@@ -294,3 +320,53 @@
     display: flex;
     justify-content: space-between;
 }
+
+
+
+
+
+
+.sendButton{
+    display: inline-block;
+    margin-left: 14px;
+}
+
+.sendButton a{
+    width: 42px;
+    height: 42px;
+    background: lightgray;
+    display: inline-flex;
+    border-radius: 50%;
+    margin-right: 6px;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.sendButton a::before{
+    content: " ";
+    width: 42px;
+    height: 42px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transform: scale(0);
+    transition: 0.3s ease-in-out;
+}
+
+.sendButton a:hover::before{
+    transform: scale(1);
+}
+
+.sendButton a img{
+    width:40%;
+    z-index:1;
+    transition: 0.3s ease-in-out;
+}
+
+.sendButton a:hover img{
+    filter: brightness(0) saturate(100%) invert(0%) sepia(7%) saturate(98%) hue-rotate(346deg) ;
+}
+
+

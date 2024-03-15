@@ -20,15 +20,15 @@ function ChatArea(props){
             </div>
 
             <div className="chatAreaMessages">
-                <MyMessage/>
-                <OtherMessage/>
-                <MyMessage/>
-                <OtherMessage/>
+                <MyMessage name="Me" message="This is a test messsage too"/>
+                <OtherMessage name="RandUser" message="This is a test messsage"/>
+                <MyMessage name="Me" message="This is a test messsage too"/>
+                <OtherMessage name="RandUser" message="This is a test messsage"/>
             </div>
             <div className="chatAreaTextInput">
                 <input placeholder="Type a message..."/>
                 <div className="sendButton">
-                    <a href="#"><img src={Delete} alt="Delete"/></a>
+                    <a href="#"><img src={Send} alt="send"/></a>
                 </div>
             </div>
         </div>

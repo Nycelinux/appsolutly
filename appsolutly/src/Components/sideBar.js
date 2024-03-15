@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React from "react";
 import AccountCircle from "../assets/images/accountCircle.png";
 import PersonAdd from "../assets/images/PersonAdd.png";
 import DarkMode from "../assets/images/dark_mode.svg";
@@ -7,24 +7,8 @@ import SearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
 import ConversationContainer from "./conversationContainer";
 
-function SideBar(){
-    const [conversations, setConversations]=useState([
-        {
-            name:"Test1",
-            lastMessage:"latest message1",
-            timeStamp:"today",
-        },
-        {
-            name:"Test2",
-            lastMessage:"latest message2",
-            timeStamp:"today",
-        },
-        {
-            name:"Test3",
-            lastMessage:"latest message3",
-            timeStamp:"yesterday",
-        },
-    ]);
+
+function SideBar({conversations}){
 
     return(
         <div className="sideBar">
@@ -49,7 +33,7 @@ function SideBar(){
             </div>
             <div className="sideBar-lastChat">
                 {conversations.map((conversation,index)=> (
-                    <ConversationContainer key={index} {...conversation}/>
+                    <ConversationContainer key={conversation.name} {...conversation}/>
             ))}
             </div>
         </div>

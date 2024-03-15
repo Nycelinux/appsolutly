@@ -1,13 +1,13 @@
 import React from "react";
 
-
-function ConversationsContainer(props){
+function ConversationsContainer({name,lastMessage,timeStamp}){
     return(
         <div className="conversationContainer">
-            <p className="conversationIcon">{props.name[0]}</p>
-            <p className="conversationTitle">{props.name}</p>
-            <p className="conversationLastMessage">{props.lastMessage}</p>
-            <p className="conversationTimestamp">{props.timestamp}</p>
+            <p className="conversationIcon">{name[0]}</p>
+            <p className="conversationTitle">{name}</p>
+            <p className="conversationLastMessage">{lastMessage}</p>
+            <p className="conversationTimestamp">{timeStamp}</p>
+
         </div>
     )
 }
