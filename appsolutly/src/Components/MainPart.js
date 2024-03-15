@@ -27,12 +27,8 @@ function MainPart(){
 
     return(
         <div className="mainPart">
-            <div className="conversationList">
-                {conversations.map((conversation, index) => (
-                    <ConversationsContainer key={index} {...conversation} />
-                ))}
-            </div>
             <SideBar conversations={conversations}/>
+
         </div>
     )
 }
