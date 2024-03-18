@@ -1,4 +1,4 @@
-import "users.css";
+import "./users.css";
 import React from "react";
 import logo from "../assets/images/chat.png"
 import SearchIcon from "../assets/images/search.svg";

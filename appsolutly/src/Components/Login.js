@@ -1,7 +1,9 @@
-import React from "react";
+
+import * as React from 'react';
 import logo from "../assets/images/live-chat.png";
-import {TextField, Button} from "@mui/material";
+import TextField from "@mui/material/TextField";
 import "./Login.css";
+import Button from '@mui/material/Button';
 
 function Login(){
     return(
