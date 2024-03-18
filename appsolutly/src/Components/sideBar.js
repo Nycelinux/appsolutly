@@ -7,6 +7,7 @@ import SearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
 
 import ConversationContainer from "./conversationContainer";
+import {useNavigate} from "react-router-dom";
 
 
 function SideBar(){
@@ -29,6 +30,7 @@ function SideBar(){
 
 
     ]);
+    const navigate = useNavigate();
 
     return(
         <div className="sideBar">
@@ -36,10 +38,10 @@ function SideBar(){
                 <div className="profileButton">
                     <a href="#"><img src={AccountCircle} alt="Profile"/></a>
                 </div>
-                <div className="addButton">
-                    <a href="#"><img src={PersonAdd} alt="Person hinzufügen"/></a>
-                    <a href="#" ><img src={GroupAdd} alt="Gruppe Hinzufügen "/></a>
-                    <a href="#"><img src={DarkMode} alt="Dark Mode"/></a>
+                <div className="addButton" >
+                    <button onClick={()=>{navigate("./users")}}><img src={PersonAdd} alt="Person hinzufügen"/></button>
+                    <button onClick={()=>{navigate("./createGroups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
+                    <button onClick={()=>{navigate("./users")}}><img src={DarkMode} alt="Dark Mode"/></button>
                 </div>
             </div>
 
