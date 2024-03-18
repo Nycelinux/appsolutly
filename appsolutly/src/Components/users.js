@@ -2,6 +2,7 @@ import "./users.css";
 import React from "react";
 import logo from "../assets/images/chat.png"
 import SearchIcon from "../assets/images/search.svg";
+import "./mainPart.css";
 function Users(){
     return(
         <div className="myUsers">
@@ -17,35 +18,34 @@ function Users(){
                 <div className="myUsersInputSearch">
                     <input placeholder="search"/>
                 </div>
-                <div className="myUsersConversations">
-                    <div className="UsersListItem">
-                        <p className="UsersConversationIcon">I</p>
-                        <p className="UsersConversationTitle">Test Groups</p>
-                    </div>
-                    <div className="UsersListItem">
-                        <p className="UsersConversationIcon">I</p>
-                        <p className="UsersConversationTitle">Test Groups</p>
-                    </div>
-                    <div className="UsersListItem">
-                        <p className="UsersConversationIcon">I</p>
-                        <p className="UsersConversationTitle">Test Groups</p>
-                    </div>
-                    <div className="UsersListItem">
-                        <p className="UsersConversationIcon">I</p>
-                        <p className="UsersConversationTitle">Test Groups</p>
-                    </div>
-                    <div className="UsersListItem">
-                        <p className="UsersConversationIcon">I</p>
-                        <p className="UsersConversationTitle">Test Groups</p>
-                    </div>
-                    <div className="UsersListItem">
-                        <p className="UsersConversationIcon">I</p>
-                        <p className="UsersConversationTitle">Test Groups</p>
-                    </div>
-
-
+            </div>
+            <div className="myUsersConversations">
+                <div className="UsersListItem">
+                        <p className="conversationIcon">I</p>
+                        <p className="conversationTitle">Test Groups</p>
+                </div>
+                <div className="UsersListItem">
+                        <p className="conversationIcon">I</p>
+                        <p className="conversationTitle">Test Groups</p>
+                </div>
+                <div className="UsersListItem">
+                        <p className="conversationIcon">I</p>
+                        <p className="conversationTitle">Test Groups</p>
+                </div>
+                <div className="UsersListItem">
+                        <p className="conversationIcon">I</p>
+                        <p className="conversationTitle">Test Groups</p>
+                </div>
+                <div className="UsersListItem">
+                        <p className="conversationIcon">I</p>
+                        <p className="conversationTitle">Test Groups</p>
+                </div>
+                <div className="UsersListItem">
+                        <p className="conversationIcon">I</p>
+                        <p className="conversationTitle">Test Groups</p>
                 </div>
             </div>
+
         </div>
     );
 }

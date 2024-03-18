@@ -6,10 +6,13 @@
     box-shadow: rgba(100,100,111,0.2) 0px 7px;
     background-color: #e7f1f1;
     border-radius: 40px;
-    padding: 10px 5px;
+    padding-top: 5px;
+    padding-bottom: 5px;
     display: flex;
-    justify-content: space-between;
+    justify-content:space-between;
     margin: 10px;
+    padding-right: 20px;
+    padding-left: 20px;
 }
 
 .myUsersSearchIcon{
@@ -30,30 +33,6 @@
     border: 1px solid rgba(255,255,255,0.5);
 }
 
-.myUsersSearchIcon a::before{
-    content: " ";
-    width: 42px;
-    height: 42px;
-    position: absolute;
-    border-radius: 50%;
-    background-color: #ffffff;
-    transform: scale(0);
-    transition: 0.3s ease-in-out;
-}
-
-.myUsersSearchIcon a:hover::before{
-    transform: scale(1);
-}
-
-.myUsersSearchIcon a img{
-    width:40%;
-    z-index:1;
-    transition: 0.3s ease-in-out;
-}
-
-.myUsersSearchIcon a:hover img{
-    filter: brightness(0) saturate(100%) invert(0%) sepia(7%) saturate(98%) hue-rotate(346deg) ;
-}
 
 .myUsersSearchBar{
     background-color: #e7f1f1;
@@ -62,14 +41,24 @@
     display: flex;
     align-items: center;
     box-shadow: rgba(100,100,111,0.2) 0px 7px;
+
+}
+
+.myUsersInputSearch{
+    flex: 0.95;
+    border-radius: 20px;
+    overflow: hidden;
+    padding-bottom: 5px;
+
 }
 
 .myUsersInputSearch input{
     border: none;
-    background: lightblue;
+    background: transparent;
     width: 100%;
     padding: 2px;
     box-sizing: border-box;
+
 }
 
 .myUsersConversations{

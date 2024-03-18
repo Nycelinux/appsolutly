@@ -17,7 +17,9 @@ function MyGroups(){
                 <div className="myGroupsInputSearch">
                     <input placeholder="search"/>
                 </div>
-                <div className="myGroupsConversations">
+            </div>
+
+            <div className="myGroupsConversations">
                     <div className="listItem">
                         <p className="conversationIcon">I</p>
                         <p className="conversationTitle">Test Groups</p>
@@ -39,8 +41,8 @@ function MyGroups(){
                         <p className="conversationTitle">Test Groups</p>
                     </div>
 
-                </div>
             </div>
+
         </div>
     );
 }
