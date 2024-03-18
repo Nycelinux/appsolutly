@@ -1,20 +1,29 @@
 .LoginContainer{
-
+    height: 90vh;
+    width: 90vw;
+    background-color: white;
+    border-radius: 20px;
+    display: flex;
+    box-shadow: rgba(100,100,111,0.2) 0px 7px;
 }
 
 .LoginImageContainer{
-
-
+    flex:0.3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .LoginBox{
     flex: 0.7;
     background-color: white;
-    border-radius: 20px;
     margin:10px ;
     font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
     color: lightgrey;
     font-weight: bolder;
     flex-direction: column;
     gap: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

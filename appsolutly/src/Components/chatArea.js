@@ -1,11 +1,31 @@
-import React from "react";
+import React, {useState} from "react";
 import Delete from "../assets/images/deleteIcon.svg";
 import Send from "../assets/images/send.png";
 import MyMessage from "./myMessage";
 import OtherMessage from "./otherMessage";
 import "./mainPart.css";
 import ConversationContainer from "./conversationContainer";
-function ChatArea(props){
+function ChatArea(){
+    const [conversations, setConversations]=useState([
+        {
+            name:"Test1",
+            lastMessage:"latest message1",
+            timeStamp:"today",
+        },
+        {
+            name:"Test2",
+            lastMessage:"latest message2",
+            timeStamp:"today",
+        },
+        {
+            name:"Test3",
+            lastMessage:"latest message3",
+            timeStamp:"yesterday",
+        },
+
+
+    ]);
+    var props=conversations[0];
     return(
         <div className="chatArea">
             <div className="chatAreaHeader">

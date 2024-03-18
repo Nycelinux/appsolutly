@@ -1,12 +1,13 @@
 import React from "react";
 import logo from "../assets/images/live-chat.png";
 import {TextField, Button} from "@mui/material";
+import "./Login.css";
 
 function Login(){
     return(
         <div className="LoginContainer">
             <div className="LoginImageContainer">
-                <img src={logo} alt="no image found"/>
+                <img src={logo} alt="not found"/>
             </div>
             <div className="LoginBox">
                 <p>Login into your Acc</p>

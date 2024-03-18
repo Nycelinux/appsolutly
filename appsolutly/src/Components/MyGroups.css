@@ -1,0 +1,111 @@
+.myGroups{
+    flex: 0.7;
+}
+
+.myGroupsHeader{
+    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    background-color: #e7f1f1;
+    border-radius: 40px;
+    padding: 10px 5px;
+    display: flex;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+.myGroupsSearchIcon{
+    display: inline-block;
+    margin-left: 14px;
+}
+
+.myGroupsSearchIcon a{
+    width: 42px;
+    height: 42px;
+    background: lightgray;
+    display: inline-flex;
+    border-radius: 50%;
+    margin-right: 6px;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.myGroupsSearchIcon a::before{
+    content: " ";
+    width: 42px;
+    height: 42px;
+    position: absolute;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transform: scale(0);
+    transition: 0.3s ease-in-out;
+}
+
+.myGroupsSearchIcon a:hover::before{
+    transform: scale(1);
+}
+
+.myGroupsSearchIcon a img{
+    width:40%;
+    z-index:1;
+    transition: 0.3s ease-in-out;
+}
+
+.myGroupsSearchIcon a:hover img{
+    filter: brightness(0) saturate(100%) invert(0%) sepia(7%) saturate(98%) hue-rotate(346deg) ;
+}
+
+.myGroupsSearchBar{
+    background-color: #e7f1f1;
+    border-radius: 40px;
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+}
+
+.myGroupsInputSearch input{
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 2px;
+    box-sizing: border-box;
+}
+
+.myGroupsConversations{
+    flex: 1;
+    overflow: scroll;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 10px;
+}
+
+.myGroupsConversations::-webkit-scrollbar{
+    display: none;
+}
+
+.listItem{
+    display: flex;
+    align-items: center;
+    background-color: white;
+    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    border-radius: 40px;
+    padding: 10px 5px;
+    margin: 10px;
+    transition-duration: 0.5s;
+}
+
+.listItem:hover{
+    background-color: rgb(226,226,226);
+}
+
+.listItem:active{
+    background-color: lightgrey;
+}
+
+.myGroupsTitle{
+    color: rgba(0,0,0,0.54);
+    margin-left: 10px;
+    font-family: "Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    font-weight: bolder;
+}
