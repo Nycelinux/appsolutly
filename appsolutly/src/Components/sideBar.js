@@ -1,14 +1,34 @@
-import React from "react";
+import React, {useState} from "react";
 import AccountCircle from "../assets/images/accountCircle.png";
 import PersonAdd from "../assets/images/PersonAdd.png";
 import DarkMode from "../assets/images/dark_mode.svg";
 import GroupAdd from "../assets/images/groupAdd.png";
 import SearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
+
 import ConversationContainer from "./conversationContainer";
 
 
-function SideBar({conversations}){
+function SideBar(){
+    const [conversations, setConversations]=useState([
+        {
+            name:"Test1",
+            lastMessage:"latest message1",
+            timeStamp:"today",
+        },
+        {
+            name:"Test2",
+            lastMessage:"latest message2",
+            timeStamp:"today",
+        },
+        {
+            name:"Test3",
+            lastMessage:"latest message3",
+            timeStamp:"yesterday",
+        },
+
+
+    ]);
 
     return(
         <div className="sideBar">

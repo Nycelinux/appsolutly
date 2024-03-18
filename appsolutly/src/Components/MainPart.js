@@ -11,7 +11,7 @@ function MainPart(){
 
     return(
         <div className="mainPart">
-            <SideBar conversations={conversations}/>
+            <SideBar/>
             <Outlet/>
         </div>
     )
