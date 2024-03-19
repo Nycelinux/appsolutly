@@ -47,7 +47,7 @@
     background: lightgray;
     display: inline-flex;
     border-radius: 50%;
-    margin-right: 6px;
+    margin-right: 15px;
     align-items: center;
     justify-content: center;
     line-height: 1;
@@ -138,6 +138,7 @@
     padding-left: 15%;
     padding-top: 5px;
 }
+
 
 .inputSearch{
     flex: 0.8;

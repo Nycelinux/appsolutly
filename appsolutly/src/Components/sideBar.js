@@ -3,10 +3,9 @@ import AccountCircle from "../assets/images/accountCircle.png";
 import PersonAdd from "../assets/images/PersonAdd.png";
 import DarkMode from "../assets/images/dark_mode.svg";
 import GroupAdd from "../assets/images/groupAdd.png";
-import SearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
 import LightMode from "../assets/images/light_mode_FILL0_wght400_GRAD0_opsz24.svg";
-
+import {ReactComponent as SearchIcon} from "../assets/images/search.svg";
 import ConversationContainer from "./conversationContainer";
 import {useNavigate} from "react-router-dom";
 
@@ -51,15 +50,15 @@ function SideBar(){
                 </div>
             </div>
 
-            <div className="sideBar-searchBar">
+            <div className={"sideBar-searchBar" + (lightTheme? "" : " dark")}>
                 <div className="searchIcon">
-                    <img src={SearchIcon} alt="Search"/>
+                    <SearchIcon fill={(lightTheme?"black" : "floralwhite")}/>
                 </div>
                 <div className="inputSearch">
                     <input placeholder="search"/>
                 </div>
             </div>
-            <div className="sideBar-lastChat">
+            <div className={"sideBar-lastChat"+ (lightTheme? "" : " dark")}>
                 {conversations.map((conversation,index)=> (
                     <ConversationContainer key={conversation.name} {...conversation}/>
             ))}
