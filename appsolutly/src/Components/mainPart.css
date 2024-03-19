@@ -8,6 +8,12 @@
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
+
+.dark{
+    background-color: #26272a !important;
+    color: floralwhite !important;
+}
+
 .sideBar{
     flex: 0.3;
     display: flex;
@@ -37,6 +43,7 @@
 .addButton button{
     width: 42px;
     height: 42px;
+    background-size:100% 100%;
     background: lightgray;
     display: inline-flex;
     border-radius: 50%;
@@ -63,13 +70,13 @@
 }
 
 .addButton button img{
-    width:40%;
+    width:90%;
     z-index:1;
     transition: 0.3s ease-in-out;
 }
 
-.addButton buttons:hover img{
-    filter: brightness(0) saturate(100%) invert(0%) sepia(7%) saturate(98%) hue-rotate(346deg) ;
+.addButton button:hover img{
+    filter: brightness(0) saturate(85%) invert(0%) sepia(45%) saturate(98%) hue-rotate(346deg) ;
 }
 
 
@@ -108,7 +115,7 @@
 }
 
 .profileButton a img{
-    width:40%;
+    width:85%;
     z-index:1;
     transition: 0.3s ease-in-out;
 }
@@ -347,8 +354,6 @@
     box-sizing: border-box;
 
 }
-
-
 
 
 .sendButton{

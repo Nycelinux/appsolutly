@@ -5,12 +5,14 @@ import DarkMode from "../assets/images/dark_mode.svg";
 import GroupAdd from "../assets/images/groupAdd.png";
 import SearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
+import LightMode from "../assets/images/light_mode_FILL0_wght400_GRAD0_opsz24.svg";
 
 import ConversationContainer from "./conversationContainer";
 import {useNavigate} from "react-router-dom";
 
 
 function SideBar(){
+    const [lightTheme,setLightTheme]=useState(true);
     const [conversations, setConversations]=useState([
         {
             name:"Test1",
@@ -34,14 +36,18 @@ function SideBar(){
 
     return(
         <div className="sideBar">
-            <div className="sideBar-header">
+            <div className={"sideBar-header" + (lightTheme? "" : " dark")}>
                 <div className="profileButton">
                     <a href="#"><img src={AccountCircle} alt="Profile"/></a>
                 </div>
                 <div className="addButton" >
                     <button onClick={()=>{navigate("./users")}}><img src={PersonAdd} alt="Person hinzufügen"/></button>
                     <button onClick={()=>{navigate("./createGroups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
-                    <button onClick={()=>{navigate("./users")}}><img src={DarkMode} alt="Dark Mode"/></button>
+                    <button onClick={()=> {
+                        setLightTheme((prevState)=>{
+                            return !prevState;
+                        });
+                    }}><img src={(lightTheme? DarkMode: LightMode)} alt="Dark or Light Mode"/></button>
                 </div>
             </div>
 
