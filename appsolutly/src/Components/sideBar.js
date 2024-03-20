@@ -8,10 +8,12 @@ import LightMode from "../assets/images/light_mode_FILL0_wght400_GRAD0_opsz24.sv
 import {ReactComponent as SearchIcon} from "../assets/images/search.svg";
 import ConversationContainer from "./conversationContainer";
 import {useNavigate} from "react-router-dom";
-
+import {useDispatch, useSelector} from "react-redux";
+import {toggleTheme} from "../Features/SliceTheme";
 
 function SideBar(){
-    const [lightTheme,setLightTheme]=useState(true);
+    const dispatch=useDispatch();
+    const lightTheme=useSelector((state)=>state.themeKey);
     const [conversations, setConversations]=useState([
         {
             name:"Test1",
@@ -43,9 +45,7 @@ function SideBar(){
                     <button onClick={()=>{navigate("./users")}}><img src={PersonAdd} alt="Person hinzufügen"/></button>
                     <button onClick={()=>{navigate("./createGroups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
                     <button onClick={()=> {
-                        setLightTheme((prevState)=>{
-                            return !prevState;
-                        });
+                        dispatch(toggleTheme())
                     }}><img src={(lightTheme? DarkMode: LightMode)} alt="Dark or Light Mode"/></button>
                 </div>
             </div>

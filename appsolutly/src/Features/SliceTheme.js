@@ -4,10 +4,8 @@ export const themeSlice=createSlice({
         name:"themeSlice",
         initialState:true,
         reducers:{
-            toggleTheme:(state)=>
-            {
-                state=!state;
-            },
+            toggleTheme:(state)=> !state,
+
         },
     }
 );
