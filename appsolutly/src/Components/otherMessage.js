@@ -1,5 +1,6 @@
 import React from "react";
 import "./mainPart.css";
+import {useSelector} from "react-redux";
 
 function OtherMessage(){
     var props1={name:"RandUser",message:"This is a test messsage"};

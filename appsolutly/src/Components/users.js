@@ -1,25 +1,27 @@
 import "./users.css";
 import React from "react";
 import logo from "../assets/images/chat.png"
-import SearchIcon from "../assets/images/search.svg";
+import myUserSearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
+import {useSelector} from "react-redux";
 function Users(){
+    const lightTheme=useSelector((state)=>state.themeKey);
     return(
         <div className="myUsers">
-            <div className="myUsersHeader">
+            <div className={"myUsersHeader"+ (lightTheme? "" : " dark")}>
                 <img src={logo} alt="Profile" style={{height:"2rem", width:"2rem",marginLeft:"18px"}}/>
                 <p className="myUsersTitle">users online</p>
             </div>
 
-            <div className="myUsersSearchBar">
+            <div className={"myUsersSearchBar" + (lightTheme? "" : " dark")}>
                 <div className="myUsersSearchIcon">
-                    <img src={SearchIcon} alt="Search"/>
+                    <myUserSearchIcon fill={(lightTheme?"black" : "floralwhite")}/>
                 </div>
                 <div className="myUsersInputSearch">
                     <input placeholder="search"/>
                 </div>
             </div>
-            <div className="myUsersConversations">
+            <div className={"myUsersConversations"+ (lightTheme? "" : " dark")}>
                 <div className="UsersListItem">
                         <p className="conversationIcon">I</p>
                         <p className="conversationTitle">Test Groups</p>

@@ -5,7 +5,9 @@ import MyMessage from "./myMessage";
 import OtherMessage from "./otherMessage";
 import "./mainPart.css";
 import ConversationContainer from "./conversationContainer";
+import {useSelector} from "react-redux";
 function ChatArea(){
+    const lightTheme=useSelector((state)=>state.themeKey);
     const [conversations, setConversations]=useState([
         {
             name:"Test1",
@@ -27,8 +29,8 @@ function ChatArea(){
     ]);
     var props=conversations[0];
     return(
-        <div className="chatArea">
-            <div className="chatAreaHeader">
+        <div className={"chatArea"+(lightTheme? "" : " dark")}>
+            <div className={"chatAreaHeader"+ (lightTheme? "" : " dark")}>
                 <p className="conversationIcon">{props.name[0]}</p>
                 <div className="chatAreaHeaderText">
                     <p className="conversationTitle">{props.name}</p>
@@ -45,7 +47,7 @@ function ChatArea(){
                 <MyMessage name="Me" message="This is a test messsage too"/>
                 <OtherMessage name="RandUser" message="This is a test messsage"/>
             </div>
-            <div className="chatAreaTextInput">
+            <div className={"chatAreaTextInput"+ (lightTheme? "" : " dark")}>
                 <input placeholder="Type a message..."/>
                 <div className="sendButton">
                     <a href="#"><img src={Send} alt="send"/></a>

@@ -1,5 +1,6 @@
 import React from "react";
 import "./mainPart.css";
+import {useSelector} from "react-redux";
 function MyMessage(){
     var props2={name:"Me",message:"This is a test messsage too"};
     return(

@@ -10,7 +10,7 @@
 
 
 .dark{
-    background-color: #26272a !important;
+    background-color: #37373a !important;
     color: floralwhite !important;
 }
 
@@ -20,12 +20,13 @@
     flex-direction: column;
     border-top-left-radius: 40px;
     border-bottom-left-radius: 40px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 
 }
 
 
 .sideBar-header{
-    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
     background-color: #e7f1f1;
     border-radius: 40px;
     padding: 10px 5px;
@@ -131,7 +132,7 @@
     margin: 10px;
     display: flex;
     align-items: center;
-    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 .searchIcon{
     flex: 0.1;
@@ -165,7 +166,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 .conversationContainer{
     display: grid;
@@ -177,6 +178,7 @@
     border-radius: 40px;
     /*border-bottom: 1px solid rgba(0,0,0,0.1);*/
     transition-duration: 0.5s;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 .conversationContainer:hover{
@@ -230,7 +232,7 @@
     border-top-right-radius: 40px;
     border-bottom-right-radius: 40px;
     flex-direction: column;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1); ;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 
 }
 
@@ -242,6 +244,7 @@
     padding: 10px 10px;
     margin: 10px;
     border-radius: 40px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 .chatAreaHeaderText{
@@ -303,6 +306,7 @@
     padding: 10px 10px;
     margin: 10px;
     border-radius: 40px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 
@@ -331,6 +335,7 @@
     overflow: scroll;
     scroll-behavior: smooth;
     scrollbar-width: none;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 .chatAreaMessages::-webkit-scrollbar{
@@ -345,6 +350,7 @@
     display: flex;
     justify-content: space-between;
     box-sizing: border-box;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 .chatAreaTextInput input{

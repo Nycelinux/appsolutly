@@ -3,7 +3,7 @@
 }
 
 .myGroupsHeader{
-    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
     background-color: #e7f1f1;
     border-radius: 40px;
     padding-top: 5px;
@@ -42,7 +42,7 @@
     margin: 10px;
     display: flex;
     align-items: center;
-    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 .myGroupsInputSearch{
@@ -68,6 +68,7 @@
     scroll-behavior: smooth;
     scrollbar-width: none;
     padding: 10px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
 }
 
 .myGroupsConversations::-webkit-scrollbar{
@@ -78,7 +79,7 @@
     display: flex;
     align-items: center;
     background-color: white;
-    box-shadow: rgba(100,100,111,0.2) 0px 7px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;;
     border-radius: 40px;
     padding: 10px 5px;
     margin: 10px;
