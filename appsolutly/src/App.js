@@ -8,6 +8,7 @@ import LandingPage from "./Components/LandingPage";
 import CreateGroups from "./Components/CreateGroups";
 import ChatArea from "./Components/chatArea";
 import Users from "./Components/users";
+import Imprint from "./Imprint";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
                 <Route path="users" element={<Users/>}></Route>
                 <Route path="groups" element={<MyGroups/>}></Route>
                 <Route path="createGroups" element={<CreateGroups/>}></Route>
+                <Route path="imprint" element={<Imprint/>}></Route>
 
             </Route>
         </Routes>

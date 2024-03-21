@@ -1,10 +1,10 @@
-
-import * as React from 'react';
+import React from 'react';
 import logo from "../assets/images/live-chat.png";
 import TextField from "@mui/material/TextField";
 import "./Login.css";
-import Button from '@mui/material/Button';
+import  Button from '@mui/material/Button';
 import {useSelector} from "react-redux";
+
 
 function Login(){
     const lightTheme=useSelector((state)=>state.themeKey);
@@ -15,14 +15,17 @@ function Login(){
             </div>
             <div className={"LoginBox"+ (lightTheme? "" : " dark")}>
                 <p>Login into your Acc</p>
-                <TextField id="outlined-basic" label="Enter username" variant="outlined" />
+                <TextField
+                    id="outlined-basic"
+                    label="Enter username"
+                    variant="outlined" />
                 <TextField
                     id="outlined-password-input"
                     label="Password"
                     type="password"
                     autoComplete="current-password"
                 />
-                <Button variant="contained">Login</Button>
+                <Button variant="outlined">Login</Button>
             </div>
         </div>
     )
