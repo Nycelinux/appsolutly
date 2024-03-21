@@ -1,5 +1,4 @@
 const mongoose=require("mongoose");
-const {type} = require("@testing-library/user-event/dist/type");
 
 const chatModel=mongoose.Schema({
     chatName:{type:String},
