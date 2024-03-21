@@ -10,6 +10,7 @@ import ConversationContainer from "./conversationContainer";
 import {useNavigate} from "react-router-dom";
 import {useDispatch, useSelector} from "react-redux";
 import {toggleTheme} from "../Features/SliceTheme";
+import Add from "../assets/images/add.png"
 
 function SideBar(){
     const dispatch=useDispatch();
@@ -43,7 +44,8 @@ function SideBar(){
                 </div>
                 <div className="addButton" >
                     <button onClick={()=>{navigate("./users")}}><img src={PersonAdd} alt="Person hinzufügen"/></button>
-                    <button onClick={()=>{navigate("./createGroups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
+                    <button onClick={()=>{navigate("./groups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
+                    <button onClick={()=>{navigate("./createGroups")}}><img src={Add} alt="Gruppe Hinzufügen "/></button>
                     <button onClick={()=> {
                         dispatch(toggleTheme())
                     }}><img src={(lightTheme? DarkMode: LightMode)} alt="Dark or Light Mode"/></button>
