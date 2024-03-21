@@ -406,4 +406,34 @@
     filter: brightness(0) saturate(100%) invert(0%) sepia(7%) saturate(98%) hue-rotate(346deg) ;
 }
 
+@media only screen and (max-width: 40em){
+    .sideBar-header{
+        flex-direction: column;
+        flex:1;
+        width: min-content;
+    }
+    .sideBar-lastChat{
+        display: none;
+    }
+    .sideBar-searchBar{
+        display:none;
+    }
+    .addButton{
+        flex-direction: column;
+    }
+    .profileButton{
+        flex-direction: column;
+    }
+    .chatArea{
+        flex: 1;
+    }
+    .sideBar{
+        flex: 0;
+    }
+    .mainPart{
+        height: 100vh;
+        width: 100vw;
+    }
+}
+
 
