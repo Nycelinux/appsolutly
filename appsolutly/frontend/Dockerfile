@@ -1,4 +1,14 @@
-FROM ubuntu:latest
-LABEL authors="nikey"
+FROM node:current-alpine
 
-ENTRYPOINT ["top", "-b"]
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+CMD ["npm", "start"]
