@@ -1,0 +1,37 @@
+version: '3'
+services:
+
+  appsolutly_backend:
+    build: backend
+    image: appsolutly
+    container_name: appsolutly_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    depends_on:
+      - appsolutly_database
+
+  appsolutly_frontend:
+    build: frontend
+    image: appsolutly_frontend
+    container_name: appsolutly_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    depends_on:
+      - appsolutly_backend
+
+  appsolutly_database:
+    image: mongo:4.4.0
+    container_name: appsolutly_database
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+      MONGO_INITDB_DATABASE: Chat
+    volumes:
+      - ./database:/data/db
