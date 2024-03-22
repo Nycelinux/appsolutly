@@ -44,8 +44,8 @@ mongoose.connect(DbUri(), databaseConnection)
     .then(() => {
         initDb();
         // listen for requests, parameter is port
-        app.listen(process.env.BACKEND_PORT, () => {
-            console.log('connected with database & listening on port', process.env.BACKEND_PORT);
+        app.listen(process.env.PORT, () => {
+            console.log('connected with database & listening on port', process.env.PORT);
         });
     })
     .catch(error => {
