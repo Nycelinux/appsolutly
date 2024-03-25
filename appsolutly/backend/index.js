@@ -7,6 +7,10 @@ import cookieParser from 'cookie-parser';
 import {initDb} from "./init-db.js";
 import {BaseUri, DbUri} from "./BaseAndDBURI.js";
 import groupRoutes from "./routes/groupRoutes.js";
+import postRoutes from './routes/postRoutes.js';
+import userRoutes from './routes/userRoutes.js';
+import categoryRoutes from "./routes/categoryRoutes.js";
+import tagRoutes from "./routes/tagRoutes.js";
 
 // loads envs
 dotenv.config({path: path.resolve(path.resolve(), "./.env")});
@@ -23,14 +27,19 @@ app.use((req, res, next) => {
 app.use(express.json());
 
 // app.use(cors({ origin: true }));
-app.use(cors())
+app.use(cors({
+    origin:"http:localhost:3000",
+    methods:["GET","POST","PUT","DELETE"],
+    allowedHeaders:["Content-Type","Authorization"],
+}))
     .use(cookieParser());
 
 // routes
 app.use('/groups', groupRoutes);
-//app.use('/tag', tagRoutes);
-//app.use('/post', postRoutes);
-//app.use('/user', userRoutes);
+app.use('/tag', tagRoutes);
+app.use('/post', postRoutes);
+app.use('/user', userRoutes);
+app.use("/category",categoryRoutes);
 
 
 // connect to db and listen to port

@@ -1,7 +1,7 @@
-import {Tag} from '../MongoModels/tagModel';
+import Tag from '../MongoModels/tagModel.js';
 import {extractUserIdFromJwtReq} from "../jwtHelper.js";
-import {Post} from "../MongoModels/postModel";
-import {validMongooseObjectId, setPagination} from "../validMoongooseObjectID.js";
+import Post from "../MongoModels/postModel.js";
+import {validMongooseObjectId, setPagination} from "../validMoongooseObjectId.js";
 
 /*
 get all tags for user

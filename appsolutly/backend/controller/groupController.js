@@ -1,5 +1,6 @@
 import Group from "../MongoModels/groupModel.js";
 
+
 export const createGroup=async (req,res)=>{
     try {
         const {groupName, users, groupAdmin} = req.body;

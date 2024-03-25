@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
+const {Schema}=mongoose;
 
-const schema = mongoose.Schema;
 
-const tagSchema = new schema({
+const tagSchema = new Schema({
     identifier: {
         type: String,
         required: true,
@@ -14,4 +14,5 @@ const tagSchema = new schema({
     }
 }, {timestamps: true});
 
-export const Tag = mongoose.model('tag', tagSchema);
+const Tag = mongoose.model('tag', tagSchema);
+export default Tag;

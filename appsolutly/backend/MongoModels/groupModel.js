@@ -1,6 +1,7 @@
-const mongoose=require("mongoose");
+import mongoose from "mongoose";
+const {Schema}=mongoose;
 
-const groupModel=mongoose.Schema({
+const groupSchema=new Schema({
         groupName:{
             type:String,
             required:true
@@ -18,5 +19,5 @@ const groupModel=mongoose.Schema({
         timeStamp:true,
     });
 
-const Group=mongoose.Model("Group",groupModel);
-module.exports=Message;
+const Group=mongoose.model("Group",groupSchema);
+export default Group;

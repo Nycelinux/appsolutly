@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import {BlacklistJwt} from "./BlacklistedJwtModel";
+import {BlacklistJwt} from "./BlacklistedJwtModel.js";
 
 
 /*Extracts  user ID from the JWT in the request header.

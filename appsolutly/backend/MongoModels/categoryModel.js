@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
+const {Schema}=mongoose;
 
-const schema = mongoose.Schema;
 
-const categorySchema = new schema({
+const categorySchema = new Schema({
     identifier: {
         type: String,
         required: true,
@@ -14,4 +14,5 @@ const categorySchema = new schema({
     }
 }, {timestamps: true});
 
-export const Category = mongoose.model('category', categorySchema);
+const Category = mongoose.model('category', categorySchema);
+export default Category;

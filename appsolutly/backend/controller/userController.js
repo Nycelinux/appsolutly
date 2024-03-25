@@ -1,11 +1,11 @@
-import {User} from "../MongoModels/userModel";
-import {Category} from "../MongoModels/categoryModel";
-import {Post} from "../MongoModels/postModel";
-import {Tag} from "../MongoModels/tagModel";
+import {User} from "../MongoModels/userModel.js";
+import Category from "../MongoModels/categoryModel.js";
+import Post from "../MongoModels/postModel.js";
+import Tag from "../MongoModels/tagModel.js";
 import jwt from "jsonwebtoken";
-import {extractUserIdFromJwtReq} from "../jwtHelper";
-import {BlacklistJwt} from "../BlacklistedJwtModel";
-import {validMongooseObjectId} from "../validMoongooseObjectID.js";
+import {extractUserIdFromJwtReq} from "../jwtHelper.js";
+import {BlacklistJwt} from "../BlacklistedJwtModel.js";
+import {validMongooseObjectId,setPagination} from "../validMoongooseObjectId.js";
 
 // Konstante für die Ablaufdauer des Tokens in Tagen
 //const TOKEN_EXPIRATION_DAYS = 5;

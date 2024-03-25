@@ -1,9 +1,8 @@
-import {Post} from '../MongoModels/postModel';
-import mongoose from 'mongoose';
-import {Category} from '../MongoModels/categoryModel';
-import {Tag} from '../MongoModels/tagModel';
+import Post from '../MongoModels/postModel.js';
+import Category from '../MongoModels/categoryModel.js';
+import Tag from '../MongoModels/tagModel.js';
 import {extractUserIdFromJwtReq} from '../jwtHelper.js';
-import {setPagination, validMongooseObjectId} from "../validMoongooseObjectID.js";
+import {setPagination, validMongooseObjectId} from "../validMoongooseObjectId.js";
 import {generatePostFilters, generatePostSearchFilter} from '../postFilter.js';
 
 

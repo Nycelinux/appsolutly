@@ -1,7 +1,7 @@
 import "./users.css";
 import React from "react";
 import logo from "../assets/images/chat.png"
-import myUserSearchIcon from "../assets/images/search.svg";
+import MyUserSearchIcon from "../assets/images/search.svg";
 import "./mainPart.css";
 import {useSelector} from "react-redux";
 function Users(){
@@ -15,13 +15,13 @@ function Users(){
 
             <div className={"myUsersSearchBar" + (lightTheme? "" : " dark")}>
                 <div className="myUsersSearchIcon">
-                    <myUserSearchIcon fill={(lightTheme?"black" : "floralwhite")}/>
+                    <MyUserSearchIcon fill={(lightTheme?"black" : "floralwhite")}/>
                 </div>
                 <div className="myUsersInputSearch">
                     <input placeholder="search"/>
                 </div>
             </div>
-            <div className={"myUsersConversations"+ (lightTheme? "" : " dark")}>
+            <div className={"MyUsersConversations"+ (lightTheme? "" : " dark")}>
                 <div className="UsersListItem">
                         <p className="conversationIcon">I</p>
                         <p className="conversationTitle">Test Groups</p>

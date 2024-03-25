@@ -1,8 +1,7 @@
 import mongoose from 'mongoose';
+const {Schema}=mongoose;
 
-const schema=mongoose.Schema;
-
-const PostSchema = new schema({
+const PostSchema = new Schema({
     postcontent: {
         type: String,
         required: true,
@@ -27,4 +26,5 @@ const PostSchema = new schema({
 
 }, {timestamps: true});
 
-export const Post = mongoose.model('Post', PostSchema);
+const Post = mongoose.model('Post', PostSchema);
+export default Post;
