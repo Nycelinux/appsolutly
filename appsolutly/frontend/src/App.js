@@ -1,6 +1,6 @@
 import './App.css';
 import MainPart from "./Components/MainPart";
-import Login from "./Components/Login";
+import Login from "./Components/LoginAnSignUp/Login";
 import MyGroups from "./Components/MyGroups";
 import SideBar from "./Components/sideBar";
 import {Route, Routes} from "react-router-dom"
