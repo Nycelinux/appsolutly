@@ -1,15 +1,39 @@
-import React from "react";
+import React, {useState} from "react";
 import logo from "../assets/images/live-chat.png";
 import "./LandingPage.css";
 import {useSelector} from "react-redux";
+import LoginForm from "./LoginAnSignUp/Login";
+import SignUpForm from "./LoginAnSignUp/SignUpForm";
+import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
+import {Navigate} from "react-router-dom";
 
 function LandingPage(){
+    const [isLoginForm, setIsLoginForm] = useState(true);
+    const {user} = useAuthContext();
+
+    const toggleForm = () => {
+        setIsLoginForm(!isLoginForm);
+    };
+
+    if (user) {
+        return <Navigate replace to="/dashboard"/>;
+    }
     const lightTheme=useSelector((state)=>state.themeKey);
     return(
         <div className={"LandingPageContainer"+ (lightTheme? "" : " dark")}>
             Welcome
             <img src={logo} alt="logo" className="LandingLogo"/>
             <p>Communicate <em>appsolutly</em> with friends- view and Text directly to People in the chat Rooms</p>
+
+            <div className="p-4" style={{marginTop:"20px"}}>
+                <div className="">
+                    {isLoginForm ? (
+                        <LoginForm toggleForm={toggleForm}/>
+                    ) : (
+                        <SignUpForm toggleForm={toggleForm}/>
+                    )}
+                </div>
+            </div>
         </div>
     )
 }

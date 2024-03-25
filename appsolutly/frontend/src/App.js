@@ -14,16 +14,13 @@ function App() {
   return (
     <div className="App">
         <Routes>
-            <Route path="/" element={<Login/>}/>
-            <Route path="/app" element={<MainPart/>}>
-                <Route path="landingpage" element={<LandingPage/>}></Route>
-                <Route path="chat" element={<ChatArea/>}></Route>
-                <Route path="users" element={<Users/>}></Route>
-                <Route path="groups" element={<MyGroups/>}></Route>
-                <Route path="createGroups" element={<CreateGroups/>}></Route>
-                <Route path="imprint" element={<Imprint/>}></Route>
-
-            </Route>
+            <Route path="/" element={<MainPart/>}/>
+            <Route path="landingpage" element={<LandingPage/>}/>
+            <Route path="chat" element={<ChatArea/>}/>
+            <Route path="users" element={<Users/>}/>
+            <Route path="groups" element={<MyGroups/>}/>
+            <Route path="createGroups" element={<CreateGroups/>}/>
+            <Route path="imprint" element={<Imprint/>}/>
         </Routes>
     </div>
   );
