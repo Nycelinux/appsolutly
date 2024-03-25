@@ -5,8 +5,8 @@ import cors from 'cors';
 import path from 'path';
 import cookieParser from 'cookie-parser';
 import {initDb} from "./init-db.js";
-import {BaseUri, DbUri} from "./BaseAndDBUri.js";
-import groupRoutes from "./routes/groupRoutes";
+import {BaseUri, DbUri} from "./BaseAndDBURI.js";
+import groupRoutes from "./routes/groupRoutes.js";
 
 // loads envs
 dotenv.config({path: path.resolve(path.resolve(), "./.env")});

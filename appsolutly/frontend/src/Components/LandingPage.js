@@ -8,6 +8,8 @@ import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
 import {Navigate} from "react-router-dom";
 
 function LandingPage(){
+    const lightTheme=useSelector((state)=>state.themeKey);
+
     const [isLoginForm, setIsLoginForm] = useState(true);
     const {user} = useAuthContext();
 
@@ -18,7 +20,7 @@ function LandingPage(){
     if (user) {
         return <Navigate replace to="/dashboard"/>;
     }
-    const lightTheme=useSelector((state)=>state.themeKey);
+
     return(
         <div className={"LandingPageContainer"+ (lightTheme? "" : " dark")}>
             Welcome
