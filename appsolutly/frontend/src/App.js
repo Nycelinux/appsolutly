@@ -14,8 +14,8 @@ function App() {
   return (
     <div className="App">
         <Routes>
-            <Route path="/" element={<MainPart/>}/>
-            <Route path="landingpage" element={<LandingPage/>}/>
+            <Route path="/mainPart" element={<MainPart/>}/>
+            <Route path="/" element={<LandingPage/>}/>
             <Route path="chat" element={<ChatArea/>}/>
             <Route path="users" element={<Users/>}/>
             <Route path="groups" element={<MyGroups/>}/>
