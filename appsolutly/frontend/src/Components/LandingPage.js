@@ -24,7 +24,7 @@ function LandingPage(){
     return(
         <div className={"LandingPageContainer"+ (lightTheme? "" : " dark")}>
             Welcome
-            <div className="p-4" style={{marginTop:"20px"}}>
+            <div className="p-4" style={{marginTop:"20px", marginBottom:"20px"}}>
                 <div className="">
                     {isLoginForm ? (
                         <LoginForm toggleForm={toggleForm}/>

@@ -52,7 +52,8 @@ function Login({toggleForm}){
                 <div className="form-control mt-6" style={{marginTop:"30px", backgroundColor: "#006262",
                     color: '#ffffff', padding: "5px",
                     border: "none", transition: "background-color 0.3s ease",borderRadius:" 5px"}}>
-                    <button className="btn btn-primary rounded-b" disabled={isLoading}>
+                    <button className="btn btn-primary rounded-b" style={{ backgroundColor: "transparent",
+                        color: '#ffffff', border:"none"}} disabled={isLoading}>
                         {isLoading ? (
                             <span className="loading loading-spinner loading-sm"></span>
                         ) : (

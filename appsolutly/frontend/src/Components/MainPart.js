@@ -16,8 +16,12 @@ function MainPart(){
         <div className={"mainPart"+ (lightTheme? "" : " dark")}>
             <SideBar/>
             <Outlet/>
-            <CatImage/>
-            <DashboardJoke/>
+            <div className="flex flex-col items-center">
+                <CatImage/>
+            </div>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <DashboardJoke/>
+            </div>
         </div>
     )
 }
