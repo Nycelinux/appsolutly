@@ -24,6 +24,9 @@ function LandingPage(){
     return(
         <div className={"LandingPageContainer"+ (lightTheme? "" : " dark")}>
             Welcome
+            <div>
+                <img className="logo" src={logo} alt="logo"/>
+            </div>
             <div className="p-4" style={{marginTop:"20px", marginBottom:"20px"}}>
                 <div className="">
                     {isLoginForm ? (
