@@ -12,7 +12,6 @@ root.render(
   <React.StrictMode>
       <BrowserRouter>
           <Provider store={store}>
-              //TODO:keine Ahnung ob es so funktioniert, evtl authkntext Provider verschieben
               <AuthContextProvider>
               <App />
               </AuthContextProvider>

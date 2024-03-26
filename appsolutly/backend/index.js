@@ -28,11 +28,12 @@ app.use(express.json());
 
 // app.use(cors({ origin: true }));
 app.use(cors({
-    origin:"http:localhost:3000",
-    methods:["GET","POST","PUT","DELETE"],
-    allowedHeaders:["Content-Type","Authorization"],
-}))
-    .use(cookieParser());
+    origin: "*",
+    methods: ["GET","POST","PUT","DELETE"],
+    allowedHeaders: ["Content-Type","Authorization"],
+}));
+
+app.use(cookieParser());
 
 // routes
 app.use('/groups', groupRoutes);

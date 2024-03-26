@@ -7,7 +7,7 @@ export default function RegisterForm({toggleForm}) {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const {registration, error, isLoading, success} = useRegistration();
+    const {registration,isLoading, error, success} = useRegistration();
 
     const handleSubmit = async (event) => {
         event.preventDefault();

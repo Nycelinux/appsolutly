@@ -18,7 +18,7 @@ function LandingPage(){
     };
 
     if (user) {
-        return <Navigate replace to="/dashboard"/>;
+        return <Navigate replace to="/mainPart"/>;
     }
 
     return(
