@@ -8,7 +8,7 @@ import "./mainPart.css";
 import LightMode from "../assets/images/light_mode_FILL0_wght400_GRAD0_opsz24.svg";
 import {ReactComponent as SearchIcon} from "../assets/images/search.svg";
 import ConversationContainer from "./conversationContainer";
-import {useNavigate} from "react-router-dom";
+import {Navigate, useNavigate} from "react-router-dom";
 import {useDispatch, useSelector} from "react-redux";
 import {toggleTheme} from "../Features/SliceTheme";
 import Add from "../assets/images/add.png"
@@ -41,6 +41,7 @@ function SideBar(){
     const navigate = useNavigate();
     const handleLogout=()=>{
         logout();
+        navigate("/");
     };
     return(
         <div className="sideBar">
@@ -52,10 +53,10 @@ function SideBar(){
                     <button onClick={()=>{navigate("./users")}}><img src={PersonAdd} alt="Person hinzufügen"/></button>
                     <button onClick={()=>{navigate("./groups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
                     <button onClick={()=>{navigate("./createGroups")}}><img src={Add} alt="Gruppe Hinzufügen "/></button>
-                    <button onClick={handleLogout}><img src={Logout} alt="Logout "/></button>
                     <button onClick={()=> {
                         dispatch(toggleTheme())
                     }}><img src={(lightTheme? DarkMode: LightMode)} alt="Dark or Light Mode"/></button>
+                    <button onClick={handleLogout}><img src={Logout} alt="Logout "/></button>
                 </div>
             </div>
 

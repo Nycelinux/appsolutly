@@ -24,9 +24,6 @@ function LandingPage(){
     return(
         <div className={"LandingPageContainer"+ (lightTheme? "" : " dark")}>
             Welcome
-            <img src={logo} alt="logo" className="LandingLogo"/>
-            <p>Communicate <em>appsolutly</em> with friends- view and Text directly to People in the chat Rooms</p>
-
             <div className="p-4" style={{marginTop:"20px"}}>
                 <div className="">
                     {isLoginForm ? (
@@ -36,6 +33,9 @@ function LandingPage(){
                     )}
                 </div>
             </div>
+            <p>Communicate <em>appsolutly</em> with friends- view and Text directly to People in the chat Rooms</p>
+
+
         </div>
     )
 }

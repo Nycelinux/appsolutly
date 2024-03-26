@@ -3,6 +3,8 @@ import "./mainPart.css";
 import SideBar from "./sideBar";
 import {Outlet} from "react-router-dom";
 import {useSelector} from "react-redux";
+import CatImage from "./API/DashboardCatImage";
+import DashboardJoke from "./API/DashboardJoke";
 
 
 function MainPart(){
@@ -14,7 +16,8 @@ function MainPart(){
         <div className={"mainPart"+ (lightTheme? "" : " dark")}>
             <SideBar/>
             <Outlet/>
-
+            <CatImage/>
+            <DashboardJoke/>
         </div>
     )
 }
