@@ -3,6 +3,7 @@ import AccountCircle from "../assets/images/accountCircle.png";
 import PersonAdd from "../assets/images/PersonAdd.png";
 import DarkMode from "../assets/images/dark_mode.svg";
 import GroupAdd from "../assets/images/groupAdd.png";
+import Logout from "../assets/images/logout.svg";
 import "./mainPart.css";
 import LightMode from "../assets/images/light_mode_FILL0_wght400_GRAD0_opsz24.svg";
 import {ReactComponent as SearchIcon} from "../assets/images/search.svg";
@@ -11,9 +12,12 @@ import {useNavigate} from "react-router-dom";
 import {useDispatch, useSelector} from "react-redux";
 import {toggleTheme} from "../Features/SliceTheme";
 import Add from "../assets/images/add.png"
+import {useLogout} from "./LoginAnSignUp/useLogout";
 
 function SideBar(){
     const dispatch=useDispatch();
+    const {logout}=useLogout();
+
     const lightTheme=useSelector((state)=>state.themeKey);
     const [conversations, setConversations]=useState([
         {
@@ -35,7 +39,9 @@ function SideBar(){
 
     ]);
     const navigate = useNavigate();
-
+    const handleLogout=()=>{
+        logout();
+    };
     return(
         <div className="sideBar">
             <div className={"sideBar-header" + (lightTheme? "" : " dark")}>
@@ -46,6 +52,7 @@ function SideBar(){
                     <button onClick={()=>{navigate("./users")}}><img src={PersonAdd} alt="Person hinzufügen"/></button>
                     <button onClick={()=>{navigate("./groups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
                     <button onClick={()=>{navigate("./createGroups")}}><img src={Add} alt="Gruppe Hinzufügen "/></button>
+                    <button onClick={handleLogout}><img src={Logout} alt="Logout "/></button>
                     <button onClick={()=> {
                         dispatch(toggleTheme())
                     }}><img src={(lightTheme? DarkMode: LightMode)} alt="Dark or Light Mode"/></button>

@@ -18,7 +18,7 @@ function LandingPage(){
     };
 
     if (user) {
-        return <Navigate replace to="/mainPart"/>;
+        return <Navigate replace to="/app"/>;
     }
 
     return(
