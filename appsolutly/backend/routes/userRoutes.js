@@ -1,5 +1,6 @@
 import express from 'express';
-import {deleteUser, getUserInfo, loginUser, logoutUser, signupUser, updateUser,} from '../controller/userController.js';
+import {deleteUser, getUserInfo, loginUser, logoutUser, signupUser, updateUser,fetchAllUsersController} from '../controller/userController.js';
+import protect from "../extraAuthorizationMiddleware.js";
 
 const router = express.Router();
 
@@ -20,5 +21,7 @@ router.patch('/', updateUser);
 
 // Route for user logout
 router.post('/logout', logoutUser);
+
+router.get('/fetchUsers', protect, fetchAllUsersController);
 
 export default router;

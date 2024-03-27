@@ -1,6 +1,7 @@
-const mongoose=require("mongoose");
+import mongoose from 'mongoose';
+const {Schema}=mongoose;
 
-const messageModel=mongoose.Schema({
+const messageModel=new Schema({
     sender:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User"
@@ -8,6 +9,10 @@ const messageModel=mongoose.Schema({
     receiver:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User"
+    },
+    content:{
+      type:String,
+      trim:true,
     },
     chat:{
         type:mongoose.Schema.Types.ObjectId,
@@ -18,5 +23,6 @@ const messageModel=mongoose.Schema({
     timeStamp:true,
 });
 
-const Message=mongoose.Model("Message",messageModel);
-module.exports=Message;
+
+const Message = mongoose.model('Message', messageModel);
+export default Message;

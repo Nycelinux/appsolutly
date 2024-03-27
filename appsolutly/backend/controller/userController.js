@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import {extractUserIdFromJwtReq} from "../jwtHelper.js";
 import {BlacklistJwt} from "../BlacklistedJwtModel.js";
 import {validMongooseObjectId,setPagination} from "../validMoongooseObjectId.js";
+import express from "express";
 
 // Konstante für die Ablaufdauer des Tokens in Tagen
 //const TOKEN_EXPIRATION_DAYS = 5;
@@ -184,5 +185,26 @@ export const updateUser = async (req, res) => {
         res.status(200).json(user);
     } catch (error) {
         res.status(400).json({error: "error, cause " + error.message});
+    }
+};
+
+
+export const fetchAllUsersController=async(req,res)=>{
+    try {
+
+        const keyword = req.query.search ? {
+            $or: [
+                {name: {$regex: req.query.search, $options: "i"}},
+                {email: {$regex: req.query.search, $options: "i"}},
+            ],
+        } : {};
+
+        const users = await User.find(keyword).find({
+            _id: {$ne: req.use._id},
+        });
+        res.send(users);
+    }catch (error){
+        console.error("fehler beim abrufen der Benutzer. Fehler: ", error);
+        res.status(500).send("internal Server error!");
     }
 };

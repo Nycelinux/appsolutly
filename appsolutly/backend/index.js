@@ -11,6 +11,8 @@ import postRoutes from './routes/postRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import categoryRoutes from "./routes/categoryRoutes.js";
 import tagRoutes from "./routes/tagRoutes.js";
+import messageRoutes from "./routes/messageRoutes.js";
+import chatRoutes from "./routes/chatRoutes.js";
 
 // loads envs
 dotenv.config({path: path.resolve(path.resolve(), "./.env")});
@@ -41,6 +43,8 @@ app.use('/tag', tagRoutes);
 app.use('/post', postRoutes);
 app.use('/user', userRoutes);
 app.use("/category",categoryRoutes);
+app.use("/chat",chatRoutes);
+app.use("/message",messageRoutes);
 
 
 // connect to db and listen to port

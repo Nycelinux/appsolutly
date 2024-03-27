@@ -1,6 +1,7 @@
-const mongoose=require("mongoose");
+import mongoose from 'mongoose';
+const {Schema}=mongoose;
 
-const chatModel=mongoose.Schema({
+const chatSchema=new Schema({
     chatName:{type:String},
     isChatGroup:{type:Boolean},
     users:[
@@ -22,5 +23,5 @@ const chatModel=mongoose.Schema({
     timeStamp:true,
 });
 
-const Chat=mongoose.Model("Chat",chatModel);
-module.exports=Chat;
+const Chat = mongoose.model('Chat', chatSchema);
+export default Chat;
