@@ -1,17 +1,53 @@
-import React from "react";
+import React, {useContext, useEffect, useState} from "react";
 import "./MyGroups.css";
 import logo from "../assets/images/chat.png"
 import SearchIcon from "../assets/images/search.svg";
-import {useSelector} from  "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {motion,AnimatePresence} from "framer-motion";
+import axios from "axios";
+import {refreshContext} from "./MainPart";
+import {sidebarRefreshFun} from "../Features/sideBarRefresh";
+import {useNavigate} from "react-router-dom";
+import BaseUri from "../envHelper";
+
 function MyGroups(){
     const lightTheme=useSelector((state)=>state.themeKey);
+    const { refresh, setRefresh } = useContext(refreshContext);
+
+    const dispatch = useDispatch();
+    const [groups, SetGroups] = useState([]);
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    // console.log("Data from LocalStorage : ", userData);
+    const navigate = useNavigate();
+    if (!userData) {
+        console.log("User not Authenticated");
+        navigate("/");
+    }
+
+    const user = userData.data;
+    useEffect(() => {
+        console.log("Users refreshed : ", user.token);
+        const config = {
+            headers: {
+                Authorization: `Bearer ${user.token}`,
+            },
+        };
+
+        axios
+            .get(`${BaseUri()}/chat/fetchGroups`, config)
+            .then((response) => {
+                console.log("Group Data from API ", response.data);
+                SetGroups(response.data);
+            });
+    }, [refresh]);
+
+
     return(
         <AnimatePresence>
             <motion.div initial={{opacity:0,scale:0}} animate={{opacity:1,scale:1}} exit={{opacity:0,scale:0}} transition={{ease:"anticipate",duration:0.5}} className="myGroups">
                 <div className={"myGroupsHeader"+ (lightTheme? "" : " dark")}>
                     <img src={logo} alt="Profile" style={{height:"2rem", width:"2rem",marginLeft:"18px"}}/>
-                    <p className="myGroupsTitle">users online</p>
+                    <p className={"myGroupsTitle"+ (lightTheme ? "" : " dark")}>groups available</p>
                 </div>
 
                 <div className={"myGroupsSearchBar"+ (lightTheme? "" : " dark")}>
@@ -24,32 +60,25 @@ function MyGroups(){
                 </div>
 
                 <div className={"myGroupsConversations"+ (lightTheme? "" : " dark")}>
-                    <motion.div whileHover={{scale:1.05}} className="listItem">
-                        <p className="conversationIcon">T</p>
-                        <p className="conversationTitle">Test Groups</p>
-                    </motion.div>
-                    <motion.div whileHover={{scale:1.05}} className="listItem">
-                        <p className="conversationIcon">T</p>
-                        <p className="conversationTitle">Test Groups</p>
-                    </motion.div>
-                    <motion.div whileHover={{scale:1.05}} className="listItem">
-                        <p className="conversationIcon">I</p>
-                        <p className="conversationTitle">Test Groups</p>
-                    </motion.div>
-                    <motion.div whileHover={{scale:1.05}} className="listItem">
-                        <p className="conversationIcon">I</p>
-                        <p className="conversationTitle">Test Groups</p>
-                    </motion.div>
-                    <motion.div whileHover={{scale:1.05}} className="listItem">
-                        <p className="conversationIcon">I</p>
-                        <p className="conversationTitle">Test Groups</p>
-                    </motion.div>
-
+                    {groups.map((group,index)=>{
+                        return(
+                            <motion.div
+                                whileHover={{scale:1.05}}
+                                className={"listItem"+ (lightTheme? "" : " dark")}
+                                whileTap={{scale:0.98}}
+                                key={index}
+                                onClick={()=>{
+                                    console.log("Creating chat with group", group.name);
+                                    dispatch(sidebarRefreshFun());
+                                }}>
+                                <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>T</p>
+                                <p className={"conversationTitle"+ (lightTheme? "" : " dark")}>{group.chatName}</p>
+                            </motion.div>
+                        );
+                    })}
                 </div>
-
             </motion.div>
         </AnimatePresence>
-
     );
 }
 

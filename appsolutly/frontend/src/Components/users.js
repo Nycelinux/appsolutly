@@ -14,11 +14,11 @@ function Users(){
     const [refresh,setRefresh]=useContext(refreshContext);
     const [users,setUsers]=useState([]);
     const userData=JSON.parse(localStorage.getItem("userData"));
-    /*const nav=useNavigate();
+    /*const navigate=useNavigate();
 
     if(!userData){
         console.log("user not authenticated");
-        nav(-1);
+        navigate(-1);
     }
     useEffect(()=>{
         console.log("users refreshed");
@@ -28,7 +28,7 @@ function Users(){
 
             },
         };
-        axios.get("https://localhost:5000/user/fetchUsers",config).then((data)=>
+        axios.get(`${BaseUri()}/user/fetchUsers`,config).then((data)=>
         console.log("user data from API ", data);
         setUsers(data.data);
     });
