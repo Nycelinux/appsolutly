@@ -15,6 +15,7 @@ import Add from "../assets/images/add.png"
 import {useLogout} from "./LoginAnSignUp/useLogout";
 import {refreshContext} from "./MainPart";
 import axios from "axios";
+import BaseUri from "../envHelper";
 
 function SideBar(){
     const dispatch=useDispatch();
@@ -44,7 +45,7 @@ function SideBar(){
                 Authorization: `Bearer ${user.token}`,
             },
         };
-        axios.get("http://localhost:5000/chat/", config).then((response) => {
+        axios.get(`${BaseUri()}/chat/`, config).then((response) => {
             console.log("Data refresh in sidebar ", response.data);
             setConversations(response.data);
         });
