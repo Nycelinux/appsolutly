@@ -19,7 +19,7 @@ function ChatArea() {
     const [chat_id, chat_user] = dyParams._id.split("&");
     const userData = JSON.parse(localStorage.getItem("userData"));
     const [allMessages, setAllMessages] = useState([]);
-    const {refresh, setRefresh} = useContext(refreshContext);
+    //const {refresh, setRefresh} = useContext(refreshContext);
     const [loaded, setLoaded] = useState(false);
     const sendMessage = () => {
         const config = {
