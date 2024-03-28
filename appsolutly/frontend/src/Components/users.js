@@ -8,13 +8,14 @@ import {useNavigate, useNavigation} from "react-router-dom";
 import axios from "axios";
 import {motion,AnimatePresence} from "framer-motion";
 import {refreshContext} from "./MainPart";
+import BaseUri from "../envHelper";
 
 function Users(){
     const lightTheme=useSelector((state)=>state.themeKey);
     const [refresh,setRefresh]=useContext(refreshContext);
     const [users,setUsers]=useState([]);
     const userData=JSON.parse(localStorage.getItem("userData"));
-    /*const navigate=useNavigate();
+    const navigate=useNavigate();
 
     if(!userData){
         console.log("user not authenticated");
@@ -28,11 +29,11 @@ function Users(){
 
             },
         };
-        axios.get(`${BaseUri()}/user/fetchUsers`,config).then((data)=>
+        axios.get(`${BaseUri()}/user/fetchUsers`,config).then((data)=>{
         console.log("user data from API ", data);
         setUsers(data.data);
     });
-    },[refresh]);*/
+    },[refresh]);
 
     return(
     <AnimatePresence>

@@ -20,7 +20,7 @@ function ChatArea() {
     const userData = JSON.parse(localStorage.getItem("userData"));
     const [allMessages, setAllMessages] = useState([]);
     const {refresh, setRefresh} = useContext(refreshContext);
-    const [loaded, setloaded] = useState(false);
+    const [loaded, setLoaded] = useState(false);
     const sendMessage = () => {
         const config = {
             headers: {
@@ -51,7 +51,7 @@ function ChatArea() {
             .get(`${BaseUri()}/message/` + chat_id, config)
             .then(({data}) => {
                 setAllMessages(data);
-                setloaded(true);
+                setLoaded(true);
             });
     }, [refresh, chat_id, userData.data.token]);
 

@@ -1,4 +1,4 @@
-import {User} from "../MongoModels/userModel.js";
+import User from "../MongoModels/userModel.js";
 import Category from "../MongoModels/categoryModel.js";
 import Post from "../MongoModels/postModel.js";
 import Tag from "../MongoModels/tagModel.js";

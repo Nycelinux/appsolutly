@@ -19,37 +19,42 @@ import BaseUri from "../envHelper";
 
 function SideBar(){
     const dispatch=useDispatch();
-    const {logout}=useLogout();
 
     const lightTheme=useSelector((state)=>state.themeKey);
     const [conversations, setConversations]=useState([]);
     const {refresh,setRefresh}=useContext(refreshContext);
     console.log("Context API : refresh : ", refresh);
-    const userData = JSON.parse(localStorage.getItem("userData"));
+    const userData = JSON.parse(localStorage.getItem("user"));
     const navigate = useNavigate();
     const handleLogout=()=>{
-        logout();
+        localStorage.removeItem("user"); // Remove user data from localStorage
         navigate("/");
     };
 
 
-    if (!userData) {
-        console.log("User not Authenticated");
-        navigate("/");
-    }
-
-    const user = userData.data;
     useEffect(() => {
-        const config = {
-            headers: {
-                Authorization: `Bearer ${user.token}`,
-            },
-        };
-        axios.get(`${BaseUri()}/chat/`, config).then((response) => {
-            console.log("Data refresh in sidebar ", response.data);
-            setConversations(response.data);
-        });
-    }, [refresh]);
+        if (!userData) {
+            console.log("User not Authenticated");
+            navigate("/");
+        } else {
+            const user = userData.data;
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${user.token}`,
+                },
+            };
+            axios.get(`${BaseUri()}/chat/`, config)
+                .then((response) => {
+                    console.log("Data refresh in sidebar ", response.data);
+                    setConversations(response.data);
+                })
+                .catch((error) => {
+                    console.error("Can't fetch conversation due to error: ", error);
+                });
+        }
+    }, [userData, navigate]);
+
+
 
     return(
         <div className="sideBar">
