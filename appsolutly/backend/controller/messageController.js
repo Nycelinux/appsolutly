@@ -1,9 +1,9 @@
-import asyncHandler from "express-async-handler";
+import expressAsyncHandler from "express-async-handler";
 import Chat from "../MongoModels/chatModel.js";
 import User from "../MongoModels/userModel.js";
 import Message from "../MongoModels/messageModel.js";
 
-export const allMessages = asyncHandler(async (req, res) => {
+export const allMessages = expressAsyncHandler(async (req, res) => {
     try {
         const messages = await Message.find({ chat: req.params.chatId })
             .populate("sender", "name email")
@@ -16,11 +16,11 @@ export const allMessages = asyncHandler(async (req, res) => {
     }
 });
 
-export const sendMessage = asyncHandler(async (req, res) => {
+export const sendMessage = expressAsyncHandler(async (req, res) => {
     const { content, chatId } = req.body;
 
     if (!content || !chatId) {
-        console.log("Invalid data passed in request");
+        console.log("Invalid data passed into request");
         return res.sendStatus(400);
     }
 
@@ -49,4 +49,3 @@ export const sendMessage = asyncHandler(async (req, res) => {
         throw new Error(error.message);
     }
 });
-

@@ -24,18 +24,19 @@ function SideBar(){
     const [conversations, setConversations]=useState([]);
     const {refresh,setRefresh}=useContext(refreshContext);
     console.log("Context API : refresh : ", refresh);
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const {logout}=useLogout();
     const navigate = useNavigate();
     const handleLogout=()=>{
-        localStorage.removeItem("user"); // Remove user data from localStorage
-        navigate("/");
+        logout();
+        return <Navigate replace to="/"/>;
     };
 
 
     useEffect(() => {
-        if (!userData) {
+        const userData = JSON.parse(localStorage.getItem("user"));
+        if (!userData||!userData.data) {
             console.log("User not Authenticated");
-            navigate("/");
+            return <Navigate replace to="/"/>;
         } else {
             const user = userData.data;
             const config = {
@@ -52,7 +53,7 @@ function SideBar(){
                     console.error("Can't fetch conversation due to error: ", error);
                 });
         }
-    }, [userData, navigate]);
+    }, []);
 
 
 

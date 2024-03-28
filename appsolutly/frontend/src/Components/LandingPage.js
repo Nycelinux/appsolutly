@@ -20,6 +20,9 @@ function LandingPage(){
     if (user) {
         return <Navigate replace to="/app"/>;
     }
+    else if(!user){
+        return <Navigate replace to="/"/>;
+    }
 
     return(
         <div className={"LandingPageContainer"+ (lightTheme? "" : " dark")}>

@@ -9,14 +9,17 @@ import CreateGroups from "./Components/CreateGroups";
 import ChatArea from "./Components/chatArea";
 import Users from "./Components/users";
 import Imprint from "./Imprint";
+import {useDispatch, useSelector} from "react-redux";
 
 function App() {
+    const dispatch = useDispatch();
+    const lightTheme = useSelector((state) => state.themeKey);
   return (
-    <div className="App">
+    <div className={"App" + (lightTheme ? "" : "-dark")}>
         <Routes>
             <Route path="/" element={<LandingPage/>}/>
             <Route path="app" element={<MainPart/>}>
-                <Route path="chat/:id" element={<ChatArea/>}></Route>
+                <Route path="chat" element={<ChatArea/>}></Route>
                 <Route path="users" element={<Users/>}></Route>
                 <Route path="groups" element={<MyGroups/>}></Route>
                 <Route path="createGroups" element={<CreateGroups/>}></Route>

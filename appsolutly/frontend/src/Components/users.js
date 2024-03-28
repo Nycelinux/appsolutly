@@ -3,7 +3,7 @@ import React, {useContext, useEffect, useState} from "react";
 import logo from "../assets/images/chat.png"
 import {ReactComponent as MyUserSearchIcon} from "../assets/images/search.svg";
 import "./mainPart.css";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {useNavigate, useNavigation} from "react-router-dom";
 import axios from "axios";
 import {motion,AnimatePresence} from "framer-motion";
@@ -18,6 +18,7 @@ function Users(){
     const [users,setUsers]=useState([]);
     const userData=JSON.parse(localStorage.getItem("user"));
     const navigate=useNavigate();
+    const dispatch = useDispatch();
 
     if(!userData){
         console.log("user not authenticated");

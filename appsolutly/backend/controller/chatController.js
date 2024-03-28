@@ -1,8 +1,7 @@
-import asyncHandler from "express-async-handler";
 import Chat from "../MongoModels/chatModel.js";
 import User from "../MongoModels/userModel.js";
 
-export const accessChat = asyncHandler(async (req, res) => {
+export const accessChat =async (req, res) => {
     const { userId } = req.body;
 
     if (!userId) {
@@ -10,45 +9,45 @@ export const accessChat = asyncHandler(async (req, res) => {
         return res.sendStatus(400);
     }
 
-    var isChat = await Chat.find({
-        isGroupChat: false,
-        $and: [
-            { users: { $elemMatch: { $eq: req.user._id } } },
-            { users: { $elemMatch: { $eq: userId } } },
-        ],
-    })
-        .populate("users", "-password")
-        .populate("latestMessage");
-
-    isChat = await User.populate(isChat, {
-        path: "latestMessage.sender",
-        select: "name email",
-    });
-
-    if (isChat.length > 0) {
-        res.send(isChat[0]);
-    } else {
-        var chatData = {
-            chatName: "sender",
+    try{
+        var isChat = await Chat.find({
             isGroupChat: false,
-            users: [req.user._id, userId],
-        };
+            $and: [
+                { users: { $elemMatch: { $eq: req.user._id } } },
+                { users: { $elemMatch: { $eq: userId } } },
+            ],
+        })
+            .populate("users", "-password")
+            .populate("latestMessage");
 
-        try {
+        isChat = await User.populate(isChat, {
+            path: "latestMessage.sender",
+            select: "name email",
+        });
+
+        if (isChat.length > 0) {
+            res.send(isChat[0]);
+        } else {
+            var chatData = {
+                chatName: "sender",
+                isGroupChat: false,
+                users: [req.user._id, userId],
+            };
+
+
             const createdChat = await Chat.create(chatData);
-            const FullChat = await Chat.findOne({ _id: createdChat._id }).populate(
+            const FullChat = await Chat.findOne({_id: createdChat._id}).populate(
                 "users",
                 "-password"
             );
             res.status(200).json(FullChat);
-        } catch (error) {
-            res.status(400);
-            throw new Error(error.message);
         }
-    }
-});
+    } catch(error) {
+            res.status(400).json({error:error.message});
+        }
+    };
 
-export const fetchChats = asyncHandler(async (req, res) => {
+export const fetchChats = async (req, res) => {
     try {
         console.log("Fetch Chats aPI : ", req);
         Chat.find({ users: { $elemMatch: { $eq: req.user._id } } })
@@ -67,9 +66,9 @@ export const fetchChats = asyncHandler(async (req, res) => {
         res.status(400);
         throw new Error(error.message);
     }
-});
+};
 
-export const fetchGroups = asyncHandler(async (req, res) => {
+export const fetchGroups = async (req, res) => {
     try {
         const allGroups = await Chat.where("isGroupChat").equals(true);
         res.status(200).send(allGroups);
@@ -77,9 +76,9 @@ export const fetchGroups = asyncHandler(async (req, res) => {
         res.status(400);
         throw new Error(error.message);
     }
-});
+};
 
-export const createGroupChat = asyncHandler(async (req, res) => {
+export const createGroupChat = async (req, res) => {
     if (!req.body.users || !req.body.name) {
         return res.status(400).send({ message: "Data is insufficient" });
     }
@@ -105,9 +104,9 @@ export const createGroupChat = asyncHandler(async (req, res) => {
         res.status(400);
         throw new Error(error.message);
     }
-});
+};
 
- export const groupExit = asyncHandler(async (req, res) => {
+ export const groupExit = async (req, res) => {
     const { chatId, userId } = req.body;
 
     // check if the requester is admin
@@ -130,4 +129,4 @@ export const createGroupChat = asyncHandler(async (req, res) => {
     } else {
         res.json(removed);
     }
-});
+};
