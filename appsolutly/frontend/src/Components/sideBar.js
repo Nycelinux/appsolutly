@@ -36,7 +36,7 @@ function SideBar(){
         const userData = JSON.parse(localStorage.getItem("user"));
         if (!userData||!userData.data) {
             console.log("User not Authenticated");
-            return <Navigate replace to="/"/>;
+            navigate("/", {replace:true});
         } else {
             const user = userData.data;
             const config = {
