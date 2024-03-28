@@ -16,7 +16,7 @@ function App() {
         <Routes>
             <Route path="/" element={<LandingPage/>}/>
             <Route path="app" element={<MainPart/>}>
-                <Route path="chat" element={<ChatArea/>}></Route>
+                <Route path="chat/:id" element={<ChatArea/>}></Route>
                 <Route path="users" element={<Users/>}></Route>
                 <Route path="groups" element={<MyGroups/>}></Route>
                 <Route path="createGroups" element={<CreateGroups/>}></Route>

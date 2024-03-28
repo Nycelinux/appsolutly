@@ -9,12 +9,14 @@ import axios from "axios";
 import {motion,AnimatePresence} from "framer-motion";
 import {refreshContext} from "./MainPart";
 import BaseUri from "../envHelper";
+import {sidebarRefreshFun} from "../Features/sideBarRefresh";
+import refreshButton from "../assets/images/refreshButton.png";
 
 function Users(){
     const lightTheme=useSelector((state)=>state.themeKey);
-    const [refresh,setRefresh]=useContext(refreshContext);
+    const {refresh,setRefresh}=useContext(refreshContext);
     const [users,setUsers]=useState([]);
-    const userData=JSON.parse(localStorage.getItem("userData"));
+    const userData=JSON.parse(localStorage.getItem("user"));
     const navigate=useNavigate();
 
     if(!userData){
@@ -41,6 +43,12 @@ function Users(){
             <div className={"myUsersHeader"+ (lightTheme? "" : " dark")}>
                 <img src={logo} alt="Profile" style={{height:"2rem", width:"2rem",marginLeft:"18px"}}/>
                 <p className="myUsersTitle">users online</p>
+                <button className={"refreshButton" + (lightTheme ? "" : " dark")}
+                        onClick={() => {
+                            setRefresh(!refresh);
+                        }}>
+                    <img className="refreshButton" src={refreshButton} alt="no refresh image Found"/>
+                </button>
             </div>
 
             <div className={"myUsersSearchBar" + (lightTheme? "" : " dark")}>
@@ -68,7 +76,8 @@ function Users(){
                                         Authorization: `Bearer ${userData.data.token}`,
                                     },
                                 };
-                                axios.post("https://localhost:5000/chat",{userId:user._id},config);
+                                axios.post(`${BaseUri()}/chat`,{userId:user._id},config);
+                                dispatch(sidebarRefreshFun());
                             }}>
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>I</p>
                             <p className={"conversationTitle"+ (lightTheme? "" : " dark")}>{user.name}</p>
