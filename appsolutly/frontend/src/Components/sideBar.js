@@ -33,27 +33,29 @@ function SideBar(){
 
 
     useEffect(() => {
-        const userData = JSON.parse(localStorage.getItem("user"));
-        if (!userData||!userData.data) {
-            console.log("User not Authenticated");
-            navigate("/", {replace:true});
-        } else {
-            const user = userData.data;
-            const config = {
-                headers: {
-                    Authorization: `Bearer ${user.token}`,
-                },
-            };
-            axios.get(`${BaseUri()}/chat/`, config)
-                .then((response) => {
+        const fetchUserData=async()=>{
+            try {
+                const userData = JSON.parse(localStorage.getItem("user"));
+                if (!userData || !userData.data) {
+                    console.log("User not Authenticated");
+                    navigate("/");
+                } else {
+                    const user = userData.data;
+                    const config = {
+                        headers: {
+                            Authorization: `Bearer ${user.token}`,
+                        },
+                    };
+                    const response = await axios.get(`${BaseUri()}/chat/`, config);
                     console.log("Data refresh in sidebar ", response.data);
                     setConversations(response.data);
-                })
-                .catch((error) => {
-                    console.error("Can't fetch conversation due to error: ", error);
-                });
-        }
-    }, []);
+                }
+            }   catch(error)  {
+                        console.error("Can't fetch conversation due to error: ", error);
+                    }
+            };
+            fetchUserData();
+        }, []);
 
 
 
