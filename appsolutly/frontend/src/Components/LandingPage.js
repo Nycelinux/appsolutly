@@ -5,13 +5,14 @@ import {useSelector} from "react-redux";
 import LoginForm from "./LoginAnSignUp/Login";
 import SignUpForm from "./LoginAnSignUp/SignUpForm";
 import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
-import {Navigate} from "react-router-dom";
+import {Navigate, useNavigate} from "react-router-dom";
 
 function LandingPage(){
     const lightTheme=useSelector((state)=>state.themeKey);
 
     const [isLoginForm, setIsLoginForm] = useState(true);
     const {user} = useAuthContext();
+    const navigate=useNavigate();
 
     const toggleForm = () => {
         setIsLoginForm(!isLoginForm);
@@ -21,7 +22,7 @@ function LandingPage(){
         return <Navigate replace to="/app"/>;
     }
     else if(!user){
-        return <Navigate replace to="/"/>;
+        navigate("/");
     }
 
     return(

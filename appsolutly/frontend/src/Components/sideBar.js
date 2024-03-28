@@ -13,17 +13,18 @@ import {useDispatch, useSelector} from "react-redux";
 import {toggleTheme} from "../Features/SliceTheme";
 import Add from "../assets/images/add.png"
 import {useLogout} from "./LoginAnSignUp/useLogout";
+import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
 import {refreshContext} from "./MainPart";
 import axios from "axios";
 import BaseUri from "../envHelper";
 
 function SideBar(){
     const dispatch=useDispatch();
-
+    const {user} = useAuthContext();
     const lightTheme=useSelector((state)=>state.themeKey);
     const [conversations, setConversations]=useState([]);
-    const {refresh,setRefresh}=useContext(refreshContext);
-    console.log("Context API : refresh : ", refresh);
+    //const {refresh,setRefresh}=useContext(refreshContext);
+    //console.log("Context API : refresh : ", refresh);
     const {logout}=useLogout();
     const navigate = useNavigate();
     const handleLogout=()=>{
@@ -33,30 +34,27 @@ function SideBar(){
 
 
     useEffect(() => {
-        const fetchUserData=async()=>{
-            try {
-                const userData = JSON.parse(localStorage.getItem("user"));
-                if (!userData || !userData.data) {
-                    console.log("User not Authenticated");
-                    navigate("/");
-                } else {
-                    const user = userData.data;
-                    const config = {
+        if (user) {
+            const fetchUserData = async () => {
+                try {
+                    const userData = user.data;
+                    const response = await fetch(`http://localhost:5000/chat/`, {
+                        method: "GET",
                         headers: {
-                            Authorization: `Bearer ${user.token}`,
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${userData.token}`,
                         },
-                    };
-                    const response = await axios.get(`${BaseUri()}/chat/`, config);
-                    console.log("Data refresh in sidebar ", response.data);
-                    setConversations(response.data);
+                    });
+                    const conversations = await response.json();
+                    console.log("Data refresh in sidebar ", conversations);
+                    setConversations(conversations);
+                } catch (error) {
+                    console.error("Can't fetch conversation due to error: ", error);
                 }
-            }   catch(error)  {
-                        console.error("Can't fetch conversation due to error: ", error);
-                    }
             };
             fetchUserData();
-        }, []);
-
+        }
+    }, [user]);
 
 
     return(

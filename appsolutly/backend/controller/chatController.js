@@ -49,7 +49,7 @@ export const accessChat =async (req, res) => {
 
 export const fetchChats = async (req, res) => {
     try {
-        console.log("Fetch Chats aPI : ", req);
+        console.log("Fetch Chats API : ", req);
         Chat.find({ users: { $elemMatch: { $eq: req.user._id } } })
             .populate("users", "-password")
             .populate("groupAdmin", "-password")
