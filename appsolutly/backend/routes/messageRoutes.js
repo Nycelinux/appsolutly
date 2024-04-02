@@ -1,6 +1,6 @@
 import express from "express";
 import {allMessages, sendMessage} from "../controller/messageController.js";
-import protect  from "../extraAuthorizationMiddleware.js";
+import protect from "../extraAuthorizationMiddleware.js";
 
 const router = express.Router();
 

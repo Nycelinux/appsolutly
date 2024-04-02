@@ -33,7 +33,7 @@ function ChatArea() {
             },
         };
         axios.post(
-            `${BaseUri()}/message/"`,
+            "http://localhost:5000/message/",
             {
                 content: messageContent,
                 chatId: chat_id,
@@ -53,7 +53,7 @@ function ChatArea() {
             },
         };
         axios
-            .get(`${BaseUri()}/message/` + chat_id, config)
+            .get("http://localhost:5000/message/" + chat_id, config)
             .then(({data}) => {
                 setAllMessages(data);
                 setLoaded(true);

@@ -8,13 +8,15 @@ import {
 
 } from '../controller/chatController.js';
 
+import protect from "../extraAuthorizationMiddleware.js";
+
 // init router
 const router = express.Router();
 
-router.route("/").post(accessChat);
-router.route("/").get(fetchChats);
-router.route("/createGroup").post(createGroupChat);
-router.route("/fetchGroups").get(fetchGroups);
-router.route("/groupExit").put(groupExit);
+router.route("/").post(protect, accessChat);
+router.route("/").get(protect, fetchChats);
+router.route("/createGroup").post(protect, createGroupChat);
+router.route("/fetchGroups").get(protect, fetchGroups);
+router.route("/groupExit").put(protect, groupExit);
 
 export default router;

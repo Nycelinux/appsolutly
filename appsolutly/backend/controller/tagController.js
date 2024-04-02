@@ -1,5 +1,5 @@
 import Tag from '../MongoModels/tagModel.js';
-import {extractUserIdFromJwtReq} from "../jwtHelper.js";
+import {extractUserIdFromJwtReq} from "../oldJWT/jwtHelper.js";
 import Post from "../MongoModels/postModel.js";
 import {validMongooseObjectId, setPagination} from "../validMoongooseObjectId.js";
 

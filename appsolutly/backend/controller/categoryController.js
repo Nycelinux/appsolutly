@@ -1,6 +1,6 @@
 import Category from '../MongoModels/categoryModel.js';
 import Post from "../MongoModels/postModel.js";
-import {extractUserIdFromJwtReq} from "../jwtHelper.js";
+import {extractUserIdFromJwtReq} from "../oldJWT/jwtHelper.js";
 import {validMongooseObjectId, setPagination} from "../validMoongooseObjectId.js";
 
 //This function retrieves categories based on the user ID
