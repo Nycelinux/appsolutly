@@ -12,7 +12,7 @@ import BaseUri from "../envHelper";
 
 function MyGroups(){
     const lightTheme=useSelector((state)=>state.themeKey);
-    //const { refresh, setRefresh } = useContext(refreshContext);
+    const { refresh, setRefresh } = useContext(refreshContext);
 
     const dispatch = useDispatch();
     const [groups, SetGroups] = useState([]);

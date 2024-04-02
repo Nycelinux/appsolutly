@@ -11,6 +11,7 @@ import axios from "axios";
 import {useParams} from "react-router-dom";
 import BaseUri from "../envHelper";
 import Skeleton from "@mui/material/Skeleton";
+
 function ChatArea() {
     const lightTheme = useSelector((state) => state.themeKey);
     const [messageContent, setMessageContent] = useState("");
@@ -19,8 +20,12 @@ function ChatArea() {
     const [chat_id, chat_user] = dyParams._id.split("&");
     const userData = JSON.parse(localStorage.getItem("userData"));
     const [allMessages, setAllMessages] = useState([]);
-    //const {refresh, setRefresh} = useContext(refreshContext);
+    const {refresh, setRefresh} = useContext(refreshContext);
     const [loaded, setLoaded] = useState(false);
+
+
+
+
     const sendMessage = () => {
         const config = {
             headers: {
@@ -53,7 +58,7 @@ function ChatArea() {
                 setAllMessages(data);
                 setLoaded(true);
             });
-    }, [refresh, chat_id, userData.data.token]);
+    }, [refresh,userData.data.token, chat_id]);
 
     if (!loaded) {
         return (
@@ -111,7 +116,7 @@ function ChatArea() {
                                 // console.log("I sent it ");
                                 return <MyMessage props={message} key={index}/>;
                             } else {
-                                // console.log("Someone Sent it");
+                                // console.log("Someone sent it");
                                 return <OtherMessage props={message} key={index}/>;
                             }
 

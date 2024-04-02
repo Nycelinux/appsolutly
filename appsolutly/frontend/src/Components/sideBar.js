@@ -11,29 +11,29 @@ import ConversationContainer from "./conversationContainer";
 import {Navigate, useNavigate} from "react-router-dom";
 import {useDispatch, useSelector} from "react-redux";
 import {toggleTheme} from "../Features/SliceTheme";
-import Add from "../assets/images/add.png"
-import {useLogout} from "./LoginAnSignUp/useLogout";
-import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
+import Add from "../assets/images/add.png";
+
 import {refreshContext} from "./MainPart";
 import axios from "axios";
 import BaseUri from "../envHelper";
 
 function SideBar(){
     const dispatch=useDispatch();
-    const {user} = useAuthContext();
+
     const lightTheme=useSelector((state)=>state.themeKey);
     const [conversations, setConversations]=useState([]);
-    //const {refresh,setRefresh}=useContext(refreshContext);
-    //console.log("Context API : refresh : ", refresh);
-    const {logout}=useLogout();
+    const {refresh,setRefresh}=useContext(refreshContext);
+    console.log("Context API : refresh : ", refresh);
+
     const navigate = useNavigate();
-    const handleLogout=()=>{
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    /*const handleLogout=()=>{
         logout();
         return <Navigate replace to="/"/>;
-    };
+    };*/
 
 
-    useEffect(() => {
+   /* useEffect(() => {
         if (user) {
             const fetchUserData = async () => {
                 try {
@@ -54,7 +54,28 @@ function SideBar(){
             };
             fetchUserData();
         }
-    }, [user]);
+    }, [user]);*/
+    if (!userData) {
+        console.log("User not Authenticated");
+        navigate("/");
+    }
+
+    const user = userData.data;
+    useEffect(() => {
+        // console.log("Sidebar : ", user.token);
+        const config = {
+            headers: {
+                Authorization: `Bearer ${user.token}`,
+            },
+        };
+
+        axios.get("http://localhost:5000/chat/", config).then((response) => {
+            console.log("Data refresh in sidebar ", response.data);
+            setConversations(response.data);
+            // setRefresh(!refresh);
+        });
+    }, [refresh]);
+
 
 
     return(
@@ -70,7 +91,10 @@ function SideBar(){
                     <button onClick={()=> {
                         dispatch(toggleTheme())
                     }}><img src={(lightTheme? DarkMode: LightMode)} alt="Dark or Light Mode"/></button>
-                    <button onClick={handleLogout}><img src={Logout} alt="Logout "/></button>
+                    <button onClick={()=>{
+                        localStorage.removeItem("userData");
+                        navigate("/");
+                    }}><img src={Logout} alt="Logout "/></button>
                 </div>
             </div>
 
