@@ -1,8 +1,14 @@
 import jwt from "jsonwebtoken";
 import User from "./MongoModels/userModel.js";
 import asyncHandler from "express-async-handler";
+import {validationResult} from "express-validator";
 
 const protect = asyncHandler(async (req, res, next) => {
+    const errors=validationResult(req);
+    if(!errors.isEmpty()){
+        return res.status(400).json({errors:errors.array()});
+    }
+
     let token;
     if (
         req.headers.authorization &&
@@ -14,14 +20,13 @@ const protect = asyncHandler(async (req, res, next) => {
             req.user = await User.findById(decoded.id).select("-password");
             next();
         } catch (error) {
-            res.status(401);
-            throw new Error("Not authorized, token failed");
+            console.error(error);
+            res.status(401).json({message:"Not authorized, token failed"});
         }
     }
 
     if (!token) {
-        res.status(401);
-        throw new Error("Not authorized, no token");
+        res.status(401).json({message:"Not authorized, no token"});
     }
 });
 

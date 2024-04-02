@@ -11,32 +11,36 @@ import expressAsyncHandler from "express-async-handler";
 import {generateToken} from "../generateToken.js";
 
 
-export const loginController = expressAsyncHandler(async (req, res) => {
+export const loginController = async (req, res) => {
     console.log(req.body);
     const { name, password } = req.body;
+    try {
+        const user = await User.findOne({name});
 
-    const user = await User.findOne({ name });
-
-console.log("fetched user Data", user);
-console.log(await user.matchPassword(password));
-if (user && (await user.matchPassword(password))) {
-    const response = {
-        _id: user._id,
-        name: user.name,
-        email: user.email,
-        isAdmin: user.isAdmin,
-        token: generateToken(user._id),
-    };
-    console.log(response);
-    res.json(response);
-} else {
-    res.status(401);
-    throw new Error("Invalid UserName or Password");
-}
-});
+        console.log("fetched user Data", user);
+        console.log(await user.matchPassword(password));
+        if (user && (await user.matchPassword(password))) {
+            const response = {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                isAdmin: user.isAdmin,
+                token: generateToken(user._id),
+            };
+            console.log(response);
+            res.json(response);
+        } else {
+            res.status(401);
+            throw new Error("Invalid UserName or Password");
+        }
+    }catch (error){
+        console.error("LOGIN error: ", error);
+        res.status(500).send("internal server Fehler");
+    }
+};
 
 // Registration
-export const registerController = expressAsyncHandler(async (req, res) => {
+export const registerController = async (req, res) => {
     const { name, email, password } = req.body;
 
     // check for all fields
@@ -58,22 +62,26 @@ export const registerController = expressAsyncHandler(async (req, res) => {
         // res.send(406);
         throw new Error("UserName already taken");
     }
-
-    // create an entry in the db
-    const user = await User.create({ name, email, password });
-    if (user) {
-        res.status(201).json({
-            _id: user._id,
-            name: user.name,
-            email: user.email,
-            isAdmin: user.isAdmin,
-            token: generateToken(user._id),
-        });
-    } else {
-        res.status(400);
-        throw new Error("Registration Error");
+    try{
+        // create an entry in the db
+        const user = await User.create({ name, email, password });
+        if (user) {
+            res.status(201).json({
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                isAdmin: user.isAdmin,
+                token: generateToken(user._id),
+            });
+        } else {
+            res.status(400);
+            throw new Error("Registration Error");
+        }
+    }catch (error){
+        console.error("LOGIN error: ", error);
+        res.status(500).send("internal server Fehler");
     }
-});
+};
 
 
 export const fetchAllUsersController=async(req,res)=>{
@@ -87,7 +95,7 @@ export const fetchAllUsersController=async(req,res)=>{
         } : {};
 
         const users = await User.find(keyword).find({
-            _id: {$ne: req.use._id},
+            _id: {$ne: req.user._id},
         });
         res.send(users);
     }catch (error){

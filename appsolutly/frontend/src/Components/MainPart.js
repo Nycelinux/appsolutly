@@ -26,15 +26,6 @@ function MainPart(){
             <refreshContext.Provider value={{refresh:refresh,setRefresh:setRefresh}}>
                 <SideBar/>
                 <Outlet/>
-                <motion.img
-                    drag
-                    whileTap={{ scale: 1.1, rotate: 360 }}
-                    src={logo}
-                    alt="Logo"
-                    className="HomeLogo"
-                />
-                <b>Hi , {userData.data.name} 👋</b>
-                <p>View and text directly to people present in the chat Rooms.</p>
             </refreshContext.Provider>
 
         </div>

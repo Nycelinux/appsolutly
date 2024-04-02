@@ -6,8 +6,7 @@ const router = express.Router();
 
 router.post("/login", loginController);
 router.post("/signup", registerController);
-router.get("/fetchUsers", protect, fetchAllUsersController);
+router.get("/fetchUsers",protect, fetchAllUsersController);
 
-router.get('/fetchUsers', protect, fetchAllUsersController);
 
 export default router;

@@ -15,7 +15,7 @@ function MyGroups(){
     const { refresh, setRefresh } = useContext(refreshContext);
 
     const dispatch = useDispatch();
-    const [groups, SetGroups] = useState([]);
+    const [groups, setGroups] = useState([]);
     const userData = JSON.parse(localStorage.getItem("userData"));
     // console.log("Data from LocalStorage : ", userData);
     const navigate = useNavigate();
@@ -34,10 +34,10 @@ function MyGroups(){
         };
 
         axios
-            .get(`${BaseUri()}/chat/fetchGroups`, config)
+            .get("http://localhost:5000/chat/fetchGroups", config)
             .then((response) => {
                 console.log("Group Data from API ", response.data);
-                SetGroups(response.data);
+                setGroups(response.data);
             });
     }, [refresh]);
 

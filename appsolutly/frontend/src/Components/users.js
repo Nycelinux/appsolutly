@@ -16,7 +16,7 @@ function Users(){
     const lightTheme=useSelector((state)=>state.themeKey);
     const {refresh,setRefresh}=useContext(refreshContext);
     const [users,setUsers]=useState([]);
-    const userData=JSON.parse(localStorage.getItem("user"));
+    const userData=JSON.parse(localStorage.getItem("userData"));
     const navigate=useNavigate();
     const dispatch = useDispatch();
 
@@ -32,7 +32,7 @@ function Users(){
 
             },
         };
-        axios.get(`${BaseUri()}/user/fetchUsers`,config).then((data)=>{
+        axios.get("http://localhost:5000/user/fetchUsers",config).then((data)=>{
         console.log("user data from API ", data);
         setUsers(data.data);
     });
@@ -77,7 +77,7 @@ function Users(){
                                         Authorization: `Bearer ${userData.data.token}`,
                                     },
                                 };
-                                axios.post(`${BaseUri()}/chat`,{userId:user._id},config);
+                                axios.post("http://localhost:5000/chat",{userId:user._id},config);
                                 dispatch(sidebarRefreshFun());
                             }}>
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>I</p>

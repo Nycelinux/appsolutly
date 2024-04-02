@@ -4,6 +4,7 @@ import { Backdrop, Button, CircularProgress, TextField } from "@mui/material";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Toast from "./alert.js";
+import "./newLogin.css";
 
 function NewLogin() {
     const [showLogin, setShowLogin] = useState(false);
@@ -130,12 +131,12 @@ function NewLogin() {
                         <Button
                             variant="contained"
                             onClick={loginHandler}
-                            isLoading
+                            disabled={loading}
                         >
-                            Login
+                            {loading? 'loading...' : 'Login'}
                         </Button>
                         <p>
-                            Don't have an Account ?{" "}
+                            Don't have an Account? {" "}
                             <span
                                 className="hyper"
                                 onClick={() => {
@@ -151,8 +152,8 @@ function NewLogin() {
                     </div>
                 )}
                 {!showLogin && (
-                    <div className="login-box">
-                        <p className="login-text">Create your Account</p>
+                    <div className="loginBox">
+                        <p className="loginText">Create your Account</p>
                         <TextField
                             onChange={changeHandler}
                             id="outlined-basic"
