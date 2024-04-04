@@ -10,3 +10,13 @@
 input,button{
     margin:20px;
 }
+
+.loginContainer{
+        margin-top: 20px;
+        background-color: azure;
+        height: 90vh; /*viewport height*/
+        width: 90vw; /*viewport width*/
+        border-radius: 40px;
+        display: flex;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
