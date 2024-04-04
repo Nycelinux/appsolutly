@@ -18,7 +18,7 @@ function ChatArea() {
     const messagesEndRef = useRef(null);
     const dyParams = useParams();
     const [chat_id, chat_user] = dyParams._id.split("&");
-    const userData = JSON.parse(localStorage.getItem("userData"));
+    //const userData = JSON.parse(localStorage.getItem("userData"));
     const [allMessages, setAllMessages] = useState([]);
     //const {refresh, setRefresh} = useContext(refreshContext);
     const [loaded, setLoaded] = useState(false);
@@ -182,7 +182,7 @@ function ChatArea() {
                         .reverse()
                         .map((message, index) => {
                             const sender = message.sender;
-                            const self_id = userData.data._id;
+                            const self_id = user.data._id;
                             if (sender._id === self_id) {
                                 // console.log("I sent it ");
                                 return <MyMessage props={message} key={index}/>;

@@ -56,7 +56,7 @@ const databaseConnection = {
 
 mongoose.connect(DbUri(), databaseConnection)
     .then(() => {
-        initDb();
+        //initDb();
         // listen for requests, parameter is port
         app.listen(process.env.PORT, () => {
             console.log('connected with database & listening on port', process.env.PORT);

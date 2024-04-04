@@ -1,25 +1,28 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import "./CreateGroups.css";
 import addGroup from "../assets/images/groupAdd.png";
 import {useSelector} from "react-redux";
 import {useNavigate} from "react-router-dom";
 import axios from "axios";
-import BaseUri from "../envHelper";
+//import BaseUri from "../envHelper";
 import {Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
 import Button from "@mui/material/Button";
+import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
 
 function CreateGroups(){
     const lightTheme=useSelector((state)=>state.themeKey);
-
-    const userData = JSON.parse(localStorage.getItem("userData"));
+    const {user} =useAuthContext();
+    //const userData = JSON.parse(localStorage.getItem("userData"));
     const navigate = useNavigate();
-    if (!userData) {
+
+    if (!user) {
         console.log("User not Authenticated");
         navigate("/");
     }
-    const user = userData.data;
+
     const [groupName, setGroupName] = useState("");
     const [open, setOpen] = React.useState(false);
+    const [groupCreated,setGroupCreated]=useState(false);
 
     const handleClickOpen = () => {
         setOpen(true);
@@ -29,9 +32,9 @@ function CreateGroups(){
         setOpen(false);
     };
 
-    console.log("User Data from CreateGroups : ", userData);
+    console.log("User Data from CreateGroups : ", user);
 
-    const createGroup = () => {
+    /*const createGroup = () => {
         const config = {
             headers: {
                 Authorization: `Bearer ${user.token}`,
@@ -47,7 +50,43 @@ function CreateGroups(){
             config
         );
         navigate("/app/groups");
-    };
+    };*/
+
+            const fetchCreateGroups = async () => {
+                try {
+                    const userData = user.data;
+                    const response = await fetch(`http://localhost:5000/chat/createGroup`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${userData.token}`,
+                        },
+                        body: JSON.stringify({
+                            name: groupName,
+                            users: '["647d94aea97e40a17278c7e5","647d999e4c3dd7ca9a2e6543"]',
+                        })
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP error, status: ${response.status}`);
+                    }
+                    const createGroup = await response.json();
+                    console.log("Group created: ", createGroup);
+                    setGroupCreated(true);
+                } catch (error) {
+                    console.error("Can't post message due to error: ", error);
+                }
+            };
+
+            const handleCreateGroup=()=>{
+            fetchCreateGroups();
+            };
+
+            if (groupCreated) {
+                navigate("/app/groups")
+            }
+
+
+
 
     return(
         <>
@@ -69,14 +108,7 @@ function CreateGroups(){
                     </DialogContent>
                     <DialogActions>
                         <Button onClick={handleClose}>Disagree</Button>
-                        <Button
-                            onClick={() => {
-                                createGroup();
-                                handleClose();
-                            }}
-                            autoFocus
-                        >Agree
-                        </Button>
+                        <Button onClick={handleCreateGroup} autoFocus> Agree </Button>
                     </DialogActions>
                 </Dialog>
             </div>

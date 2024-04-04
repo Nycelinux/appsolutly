@@ -49,17 +49,17 @@ const CatImage = () => {
         <div className="w-full h-auto">
             <h1 className="text-2xl font-bold mb-4">Random Cat Image</h1>
             {catImage && (
-                <div className="relative">
-                    <img src={`https://cataas.com/cat/${catImage._id}`} alt="Cat" className="w-full max-h-50 object-cover" />
-
+                <div>
+                    <img src={`https://cataas.com/cat/${catImage._id}`} alt="Cat" className="w-full h-full object-cover" />
+                    <p>Size: {catImage.size} bytes</p>
+                    <p>Tags: {catImage.tags.join(', ')}</p>
                 </div>
             )}
         </div>
     );
 };
 
-//<p>Size: {catImage.size} bytes</p>
-//<p>Tags: {catImage.tags.join(', ')}</p>
+//<img src={`https://cataas.com/cat/${catImage._id}`} alt="Cat" className="w-full h-full object-cover" />
 
 export default CatImage;
 
