@@ -200,7 +200,7 @@ export const fetchAllUsersController=async(req,res)=>{
         } : {};
 
         const users = await User.find(keyword).find({
-            _id: {$ne: req.use._id},
+            _id: {$ne: req.user._id},
         });
         res.send(users);
     }catch (error){
