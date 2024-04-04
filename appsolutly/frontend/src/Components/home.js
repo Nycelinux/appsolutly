@@ -5,7 +5,6 @@ import {Outlet} from "react-router-dom";
 import CatImage from "./API/DashboardCatImage";
 import DashboardJoke from "./API/DashboardJoke";
 
-export const refreshContext=createContext();
 function Home(){
     const dispatch=useDispatch();
     const lightTheme=useSelector((state)=>state.themeKey);
@@ -13,12 +12,13 @@ function Home(){
 
     return(
         <div className={"mainPart"+ (lightTheme? "" : " dark")}>
-            <div className="flex flex-col items-center">
-                <CatImage/>
-            </div>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <DashboardJoke/>
-            </div>
+            <div className="flex flex-col lg:flex-row items-center justify-center"></div>
+                <div className="lg:w-1/2">
+                    <CatImage/>
+                </div>
+                <div className="lg:w-1/2 flex items-center justify-center">
+                    <DashboardJoke/>
+                </div>
         </div>
     )
 }

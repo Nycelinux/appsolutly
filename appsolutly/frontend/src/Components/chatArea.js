@@ -11,6 +11,7 @@ import axios from "axios";
 import {useParams} from "react-router-dom";
 import BaseUri from "../envHelper";
 import Skeleton from "@mui/material/Skeleton";
+import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
 function ChatArea() {
     const lightTheme = useSelector((state) => state.themeKey);
     const [messageContent, setMessageContent] = useState("");
@@ -21,7 +22,9 @@ function ChatArea() {
     const [allMessages, setAllMessages] = useState([]);
     //const {refresh, setRefresh} = useContext(refreshContext);
     const [loaded, setLoaded] = useState(false);
-    const sendMessage = () => {
+    const {user} = useAuthContext();
+
+    /*const sendMessage = () => {
         const config = {
             headers: {
                 Authorization: `Bearer ${userData.data.token}`,
@@ -53,7 +56,80 @@ function ChatArea() {
                 setAllMessages(data);
                 setLoaded(true);
             });
-    }, [refresh, chat_id, userData.data.token]);
+    }, [refresh, chat_id, userData.data.token]);*/
+
+
+            const sendMessage = async () => {
+                if(user){
+                    try {
+                        const userData = user.data;
+                        const response = await fetch(`http://localhost:5000/message/`, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${userData.token}`,
+                            },
+                            body:JSON.stringify({
+                                content: messageContent,
+                                chatId: chat_id,
+                            })
+
+                        });
+
+                        if(!response.ok){
+                            throw new Error(`HTTP error, status: ${response.status}`);
+                        }
+                        const message = await response.json();
+                        console.log("Message sent: ", message);
+                        setMessageContent("");
+                    } catch (error) {
+                        console.error("Can't post message due to error: ", error);
+                    }
+                }
+
+            };
+
+
+
+
+
+
+
+
+    useEffect(() => {
+        if (user) {
+            const viewMessages = async () => {
+                try {
+                    const userData = user.data;
+                    const response = await fetch(`http://localhost:5000/message/`+ chat_id, {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${userData.token}`,
+                        },
+                        body:JSON.stringify({
+                            content: messageContent,
+                            chatId: chat_id,
+                        })
+
+                    });
+
+                    if(!response.ok){
+                        throw new Error(`HTTP error, status: ${response.status}`);
+                    }
+                    const messages = await response.json();
+                    console.log("Message received: ", messages);
+                    setAllMessages(messages);
+                } catch (error) {
+                    console.error("Can't fetch message due to error: ", error);
+                }
+            };
+            viewMessages();
+        }
+    }, [user, chat_id]);
+
+
+
 
     if (!loaded) {
         return (
@@ -131,12 +207,12 @@ function ChatArea() {
                                 // console.log(event);
                                 sendMessage();
                                 setMessageContent("");
-                                setRefresh(!refresh);
+                                //setRefresh(!refresh);
                             }
                         }}/>
                     <button className={"sendButton" + (lightTheme ? "" : " dark")} onClick={() => {
                         sendMessage();
-                        setRefresh(!refresh);
+                        //setRefresh(!refresh);
                     }}>
                         <img src={Send} alt="send"/>
                     </button>

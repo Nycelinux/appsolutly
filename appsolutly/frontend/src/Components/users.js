@@ -8,23 +8,25 @@ import {useNavigate, useNavigation} from "react-router-dom";
 import axios from "axios";
 import {motion,AnimatePresence} from "framer-motion";
 import {refreshContext} from "./MainPart";
-import BaseUri from "../envHelper";
+//import BaseUri from "../envHelper";
 import {sidebarRefreshFun} from "../Features/sideBarRefresh";
 import refreshButton from "../assets/images/refreshButton.png";
+import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
 
 function Users(){
     const lightTheme=useSelector((state)=>state.themeKey);
     const {refresh,setRefresh}=useContext(refreshContext);
     const [users,setUsers]=useState([]);
-    const userData=JSON.parse(localStorage.getItem("user"));
+    const {user} = useAuthContext();
     const navigate=useNavigate();
     const dispatch = useDispatch();
 
-    if(!userData){
+    if(!user){
         console.log("user not authenticated");
-        navigate(-1);
+        navigate("/");//vorher (-1)
     }
-    useEffect(()=>{
+
+    /*useEffect(()=>{
         console.log("users refreshed");
         const config={
             headers:{
@@ -36,7 +38,30 @@ function Users(){
         console.log("user data from API ", data);
         setUsers(data.data);
     });
-    },[refresh]);
+    },[refresh]);*/
+
+    useEffect(() => {
+        if (user) {
+            const fetchedUsersData = async () => {
+                try {
+                    const userData = user.data;
+                    const response = await fetch(`http://localhost:5000/user/fetchUsers`, {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${userData.token}`,
+                        },
+                    });
+                    const fetchedUsers = await response.json();
+                    console.log("FetchedUsers: ", fetchedUsers);
+                    setUsers(fetchedUsers);
+                } catch (error) {
+                    console.error("Can't fetch conversation due to error: ", error);
+                }
+            };
+            fetchedUsersData();
+        }
+    }, [user]);
 
     return(
     <AnimatePresence>
@@ -70,16 +95,36 @@ function Users(){
                             whileTap={{scale:0.98}}
                             key={index}
                             className={"listItem"+ (lightTheme? "" : " dark")}
-                            onClick={()=>{
+                            onClick={async()=>{
                                 console.log("creating chat with ", user.name);
-                                const config= {
+                                /*const config= {
                                     headers: {
-                                        Authorization: `Bearer ${userData.data.token}`,
+                                        Authorization: `Bearer ${userData.token}`,
                                     },
                                 };
-                                axios.post(`${BaseUri()}/chat`,{userId:user._id},config);
-                                dispatch(sidebarRefreshFun());
+                                axios.post(`http://localhost:5000/chat`,{userId:user._id},config);
+                                dispatch(sidebarRefreshFun());*/
+
+                                try {
+                                    const userData = user.data;
+                                    const response = await fetch(`http://localhost:5000/chat`, {
+                                        method: "POST",
+                                        headers: {
+                                            "Content-Type": "application/json",
+                                            Authorization: `Bearer ${userData.token}`,
+                                        },
+                                        body:JSON.stringify({userId: user._id}),
+                                    });
+                                    if(!response.ok) {
+                                        throw new Error(`HTTP error, status: ${response.status}`)
+                                    }
+                                    dispatch(sidebarRefreshFun());
+                                } catch (error) {
+                                    console.error("Can't fetch chat due to error: ", error);
+                                }
+
                             }}>
+
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>I</p>
                             <p className={"conversationTitle"+ (lightTheme? "" : " dark")}>{user.name}</p>
                         </motion.div>

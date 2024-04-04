@@ -14,6 +14,7 @@ import {toggleTheme} from "../Features/SliceTheme";
 import Add from "../assets/images/add.png"
 import {useLogout} from "./LoginAnSignUp/useLogout";
 import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
+import home from "../assets/images/home.png";
 import {refreshContext} from "./MainPart";
 import axios from "axios";
 import BaseUri from "../envHelper";
@@ -29,7 +30,7 @@ function SideBar(){
     const navigate = useNavigate();
     const handleLogout=()=>{
         logout();
-        return <Navigate replace to="/"/>;
+        navigate("/");
     };
 
 
@@ -64,6 +65,7 @@ function SideBar(){
                     <a href="#"><img src={AccountCircle} alt="Profile"/></a>
                 </div>
                 <div className="addButton" >
+                    <button onClick={()=>{navigate("./home")}}><img src={home} alt="Home"/></button>
                     <button onClick={()=>{navigate("./users")}}><img src={PersonAdd} alt="Person hinzufügen"/></button>
                     <button onClick={()=>{navigate("./groups")}}><img src={GroupAdd} alt="Gruppe Hinzufügen "/></button>
                     <button onClick={()=>{navigate("./createGroups")}}><img src={Add} alt="Gruppe Hinzufügen "/></button>

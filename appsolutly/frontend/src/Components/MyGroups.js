@@ -9,22 +9,25 @@ import {refreshContext} from "./MainPart";
 import {sidebarRefreshFun} from "../Features/sideBarRefresh";
 import {useNavigate} from "react-router-dom";
 import BaseUri from "../envHelper";
+import {useAuthContext} from "./LoginAnSignUp/useAuthorizationContext";
 
 function MyGroups(){
     const lightTheme=useSelector((state)=>state.themeKey);
     //const { refresh, setRefresh } = useContext(refreshContext);
 
     const dispatch = useDispatch();
-    const [groups, SetGroups] = useState([]);
-    const userData = JSON.parse(localStorage.getItem("userData"));
+    const [groups, setGroups] = useState([]);
+    //const userData = JSON.parse(localStorage.getItem("userData"));
     // console.log("Data from LocalStorage : ", userData);
     const navigate = useNavigate();
-    if (!userData) {
+    const {user} = useAuthContext();
+
+    if (!user) {
         console.log("User not Authenticated");
         navigate("/");
     }
 
-    const user = userData.data;
+    /*const user = userData.data;
     useEffect(() => {
         console.log("Users refreshed : ", user.token);
         const config = {
@@ -39,7 +42,31 @@ function MyGroups(){
                 console.log("Group Data from API ", response.data);
                 SetGroups(response.data);
             });
-    }, [refresh]);
+    }, [refresh]);*/
+
+
+    useEffect(() => {
+        if (user) {
+            const fetchGroupData = async () => {
+                try {
+                    const userData = user.data;
+                    const response = await fetch(`http://localhost:5000/chat/fetchGroups`, {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${userData.token}`,
+                        },
+                    });
+                    const groups = await response.json();
+                    console.log("Data refresh in sidebar ", groups);
+                    setGroups(groups);
+                } catch (error) {
+                    console.error("Can't fetch conversation due to error: ", error);
+                }
+            };
+            fetchGroupData();
+        }
+    }, [user]);
 
 
     return(
