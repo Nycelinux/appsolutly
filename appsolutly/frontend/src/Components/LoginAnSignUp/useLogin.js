@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {useAuthContext} from "./useAuthorizationContext";
-import BaseUri from "../../envHelper"
+//import BaseUri from "../../envHelper"
 
 export const useLogin = () => {
     const [success, setSuccess] = useState(null);
@@ -12,7 +12,7 @@ export const useLogin = () => {
         setIsLoading(true);
         setError(null);
 
-        const response = await fetch(`${BaseUri()}/user/login`, {
+        const response = await fetch(`http://localhost:5000/user/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

@@ -37,8 +37,26 @@ app.use(cors({
 
 app.use(cookieParser());
 
+//connect to db and listen to port
+const databaseConnection = {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+    dbName: 'Chat'
+};
+const connectDb = async () => {
+    try {
+        const connect = await mongoose.connect(DbUri(),databaseConnection);
+        console.log("Server is Connected to Database");
+    } catch (err) {
+        console.log("Server is NOT connected to Database", err.message);
+    }
+};
+connectDb();
+app.get("/", (req, res) => {
+    res.send("API is running...");
+});
+
 // routes
-app.use('/groups', groupRoutes);
 app.use('/tag', tagRoutes);
 app.use('/post', postRoutes);
 app.use('/user', userRoutes);
@@ -47,24 +65,9 @@ app.use("/chat",chatRoutes);
 app.use("/message",messageRoutes);
 
 
-// connect to db and listen to port
-const databaseConnection = {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-    dbName: 'Chat'
-};
-
-mongoose.connect(DbUri(), databaseConnection)
-    .then(() => {
-        //initDb();
-        // listen for requests, parameter is port
-        app.listen(process.env.PORT, () => {
-            console.log('connected with database & listening on port', process.env.PORT);
-        });
-    })
-    .catch(error => {
-        console.log('Error connecting with database or port:', error);
-    });
+app.listen(process.env.PORT, () => {
+    console.log('connected with database & listening on port', process.env.PORT);
+})
 
 
 
@@ -73,26 +76,3 @@ mongoose.connect(DbUri(), databaseConnection)
 
 
 
-
-
-
-
-
-
-
-/*const express=require("express");
-const app=express();
-const dotenv=require("dotenv")
-
-dotenv.config();
-app.get("/",(req,res)=>{
-    res.send("API is running");
-});
-
-
-const PORT=process.env.PORT||5000;
-
-
-
-app.listen(PORT);
-console.log("Server is listening on port 5000...");*/

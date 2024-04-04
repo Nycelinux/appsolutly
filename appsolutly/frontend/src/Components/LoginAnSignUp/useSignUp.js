@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {useAuthContext} from "./useAuthorizationContext";
-import BaseUri from "../../envHelper";
+//import BaseUri from "../../envHelper";
 export const useRegistration = () => {
     const [success, setSuccess] = useState(null);
     const [error, setError] = useState(null);
@@ -11,7 +11,7 @@ export const useRegistration = () => {
         setIsLoading(true);
         setError(null);
 
-        const response = await fetch(`${BaseUri()}/user/signup`, {
+        const response = await fetch(`http://localhost:5000/user/signup`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -20,7 +20,7 @@ export const useRegistration = () => {
         });
         const json = await response.json();
 
-        console.log(BaseUri());
+        //console.log(BaseUri());
 
         if (response.ok) {
             localStorage.setItem("user", JSON.stringify(json));

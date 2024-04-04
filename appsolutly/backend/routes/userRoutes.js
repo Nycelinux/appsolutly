@@ -22,6 +22,6 @@ router.patch('/', updateUser);
 // Route for user logout
 router.post('/logout', logoutUser);
 
-router.get('/fetchUsers', protect, fetchAllUsersController);
+router.get('/fetchUsers', fetchAllUsersController);//hier war protect drin!!!
 
 export default router;
