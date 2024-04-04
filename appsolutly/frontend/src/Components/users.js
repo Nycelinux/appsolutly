@@ -32,11 +32,22 @@ function Users(){
 
             },
         };
-        axios.get("http://localhost:5000/user/fetchUsers",config).then((data)=>{
-        console.log("user data from API ", data);
-        setUsers(data.data);
-    });
-    },[refresh]);
+        fetch("http://localhost:5000/user/fetchUsers",config)
+            .then((response)=>{
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                console.log("user data from API ", data);
+                setUsers(data);
+            })
+            .catch((error) => {
+                console.error("Fetch error:", error);
+            });
+    }, [refresh]);
+
 
     return(
     <AnimatePresence>
@@ -70,16 +81,37 @@ function Users(){
                             whileTap={{scale:0.98}}
                             key={index}
                             className={"listItem"+ (lightTheme? "" : " dark")}
-                            onClick={()=>{
+                            onClick={()=> {
                                 console.log("creating chat with ", user.name);
-                                const config= {
+                                const config = {
                                     headers: {
                                         Authorization: `Bearer ${userData.data.token}`,
                                     },
                                 };
-                                axios.post("http://localhost:5000/chat/createChat",{userId:user._id},config);
-                                dispatch(sidebarRefreshFun());
+                                fetch("http://localhost:5000/chat/createChat", {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                        ...config.headers,
+                                    },
+                                    body: JSON.stringify({userId: user._id}),
+                                })
+                                    .then((response) => {
+                                        if (!response.ok) {
+                                            throw new Error("Network response was not ok");
+                                        }
+                                        dispatch(sidebarRefreshFun());
+                                    })
+                                    .catch((error)=>{
+                                        console.error(" Fehler abfangen: ", error)
+                                    });
                             }}>
+
+
+
+
+
+
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>I</p>
                             <p className={"conversationTitle"+ (lightTheme? "" : " dark")}>{user.name}</p>
                         </motion.div>
