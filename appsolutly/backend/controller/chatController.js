@@ -52,7 +52,7 @@ export const fetchChats = async (req, res) => {
         console.log("Fetch Chats API : ", req);
         Chat.find({ users: { $elemMatch: { $eq: req.user._id } } })
             .populate("users", "-password")
-            .populate("groupAdmin", "-password")
+            .populate("groupAdministrator", "-password")
             .populate("latestMessage")
             .sort({ updatedAt: -1 })
             .then(async (results) => {
@@ -92,12 +92,12 @@ export const createGroupChat = async (req, res) => {
             chatName: req.body.name,
             users: users,
             isGroupChat: true,
-            groupAdmin: req.user,
+            groupAdministrator: req.user,
         });
 
         const fullGroupChat = await Chat.findOne({ _id: groupChat._id })
             .populate("users", "-password")
-            .populate("groupAdmin", "-password");
+            .populate("groupAdministrator", "-password");
 
         res.status(200).json(fullGroupChat);
     } catch (error) {
@@ -121,7 +121,7 @@ export const createGroupChat = async (req, res) => {
         }
     )
         .populate("users", "-password")
-        .populate("groupAdmin", "-password");
+        .populate("groupAdministrator", "-password");
 
     if (!removed) {
         res.status(404);
