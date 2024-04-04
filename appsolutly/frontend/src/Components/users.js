@@ -77,7 +77,7 @@ function Users(){
                                         Authorization: `Bearer ${userData.data.token}`,
                                     },
                                 };
-                                axios.post("http://localhost:5000/chat",{userId:user._id},config);
+                                axios.post("http://localhost:5000/chat/createChat",{userId:user._id},config);
                                 dispatch(sidebarRefreshFun());
                             }}>
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>I</p>
