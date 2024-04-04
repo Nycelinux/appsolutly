@@ -33,21 +33,34 @@ function CreateGroups(){
 
     const createGroup = () => {
         const config = {
+            method: "POST",
             headers: {
+                "Content-Type": "application/json",
                 Authorization: `Bearer ${user.token}`,
             },
-        };
-
-        axios.post(
-            "http://localhost:5000/chat/createGroup",
-            {
+            body: JSON.stringify({
                 name: groupName,
                 users: '["647d94aea97e40a17278c7e5","647d999e4c3dd7ca9a2e6543"]',
-            },
-            config
-        );
-        navigate("/app/groups");
+            }),
+        };
+
+        fetch("http://localhost:5000/chat/createGroup", config)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network not working...');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log(data);
+                navigate("/app/groups");
+            })
+            .catch(error => {
+                console.error('an error occured: ', error);
+            });
+
     };
+
 
     return(
         <>
