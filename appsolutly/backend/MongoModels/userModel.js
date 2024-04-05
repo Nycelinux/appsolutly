@@ -9,15 +9,15 @@ const schema = mongoose.Schema;
 const userSchema = new schema({
         name: {
             type: String,
-            requried: true,
+            required: true,
         },
         email: {
             type: String,
-            requried: true,
+            required: true,
         },
         password: {
             type: String,
-            requried: true,
+            required: true,
         },
     },
     {

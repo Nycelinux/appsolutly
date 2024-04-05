@@ -48,7 +48,33 @@ function Users(){
             });
     }, [refresh]);
 
+const handleUserClick=(userId)=>{
+    console.log("creating chat with user Id: ", userId);
+    const config={
+        headers:{
+            Authorization:`Bearer ${userData.data.token}`,
 
+        },
+    };
+    fetch("http://localhost:5000/chat/createChat",{
+        method: "POST",
+        headers:{
+            "Content-Type": "application/json",
+            ...config.headers,
+        },
+        body: JSON.stringify({userId}),
+    })
+        .then((response) => {
+            if(!response.ok){
+                throw new Error("network not working, not my fault");
+            }
+            dispatch(sidebarRefreshFun());
+            navigate(`/app/chat/${userId}`);
+        })
+        .catch((error) => {
+            console.error("Fetch error:", error);
+        });
+}
     return(
     <AnimatePresence>
         <motion.div>
@@ -81,36 +107,7 @@ function Users(){
                             whileTap={{scale:0.98}}
                             key={index}
                             className={"listItem"+ (lightTheme? "" : " dark")}
-                            onClick={()=> {
-                                console.log("creating chat with ", user.name);
-                                const config = {
-                                    headers: {
-                                        Authorization: `Bearer ${userData.data.token}`,
-                                    },
-                                };
-                                fetch("http://localhost:5000/chat/createChat", {
-                                    method: "POST",
-                                    headers: {
-                                        "Content-Type": "application/json",
-                                        ...config.headers,
-                                    },
-                                    body: JSON.stringify({userId: user._id}),
-                                })
-                                    .then((response) => {
-                                        if (!response.ok) {
-                                            throw new Error("Network response was not ok");
-                                        }
-                                        dispatch(sidebarRefreshFun());
-                                    })
-                                    .catch((error)=>{
-                                        console.error(" Fehler abfangen: ", error)
-                                    });
-                            }}>
-
-
-
-
-
+                            onClick={()=> handleUserClick(user._id)}>
 
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>I</p>
                             <p className={"conversationTitle"+ (lightTheme? "" : " dark")}>{user.name}</p>

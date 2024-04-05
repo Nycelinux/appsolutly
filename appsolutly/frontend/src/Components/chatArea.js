@@ -16,11 +16,12 @@ function ChatArea() {
     const lightTheme = useSelector((state) => state.themeKey);
     const [messageContent, setMessageContent] = useState("");
     const messagesEndRef = useRef(null);
-    const dyParams = useParams();
-    const [chat_id, chat_user] = dyParams._id.split("&");
+    const {id: chat_id} = useParams();
+    //const [chat_id, chat_user] = dyParams._id.split("&");
     const userData = JSON.parse(localStorage.getItem("userData"));
     const [allMessages, setAllMessages] = useState([]);
     const {refresh, setRefresh} = useContext(refreshContext);
+    const [chat_user,setChatUser]=useState("")
     const [loaded, setLoaded] = useState(false);
 
 
@@ -53,9 +54,10 @@ function ChatArea() {
             },
         };
         axios
-            .get("http://localhost:5000/message/" + chat_id, config)
+            .get(`http://localhost:5000/message/${chat_id}` , config)
             .then(({data}) => {
                 setAllMessages(data);
+                setChatUser(data.user.name);
                 setLoaded(true);
             });
     }, [refresh,userData.data.token, chat_id]);
