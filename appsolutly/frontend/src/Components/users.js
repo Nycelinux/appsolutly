@@ -48,8 +48,9 @@ function Users(){
             });
     }, [refresh]);
 
-const handleUserClick=(userId)=>{
+const handleUserClick=(userId, username)=>{
     console.log("creating chat with user Id: ", userId);
+    console.log("creating chat with user name: ", username);
     const config={
         headers:{
             Authorization:`Bearer ${userData.data.token}`,
@@ -62,14 +63,14 @@ const handleUserClick=(userId)=>{
             "Content-Type": "application/json",
             ...config.headers,
         },
-        body: JSON.stringify({userId}),
+        body: JSON.stringify({userId,username}),
     })
         .then((response) => {
             if(!response.ok){
                 throw new Error("network not working, not my fault");
             }
             dispatch(sidebarRefreshFun());
-            navigate(`/app/chat/${userId}`);
+            navigate(`/app/chat/${userId}&${username}`);
         })
         .catch((error) => {
             console.error("Fetch error:", error);

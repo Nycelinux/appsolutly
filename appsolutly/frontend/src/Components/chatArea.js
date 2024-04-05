@@ -16,14 +16,15 @@ function ChatArea() {
     const lightTheme = useSelector((state) => state.themeKey);
     const [messageContent, setMessageContent] = useState("");
     const messagesEndRef = useRef(null);
-    const {id: chat_id} = useParams();
-    //const [chat_id, chat_user] = dyParams._id.split("&");
+
+    const {_id}=useParams();
+    const [chat_id, chat_user] = _id.split("&");
     const userData = JSON.parse(localStorage.getItem("userData"));
     const [allMessages, setAllMessages] = useState([]);
     const {refresh, setRefresh} = useContext(refreshContext);
-    const [chat_user,setChatUser]=useState("")
-    const [loaded, setLoaded] = useState(false);
 
+    const [loaded, setLoaded] = useState(false);
+    const [chatUser, setChatUser] = useState("");
 
 
 
@@ -33,16 +34,25 @@ function ChatArea() {
                 Authorization: `Bearer ${userData.data.token}`,
             },
         };
-        axios.post(
-            "http://localhost:5000/message/",
-            {
-                content: messageContent,
-                chatId: chat_id,
-            },
-            config
-        )
-            .then(({data}) => {
+        fetch("http://localhost:5000/message/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    ...config.headers,
+                },
+                body: JSON.stringify({
+                    content: messageContent,
+                    chatId: chat_id,
+                }),
+            })
+            .then((response) => {
+                if(!response.ok){
+                    throw new Error("network not working...");
+                }
                 console.log("Message Fired");
+            })
+            .catch((error)=>{
+                console.error("fetched error: ", error);
             });
     };
 
@@ -53,14 +63,28 @@ function ChatArea() {
                 Authorization: `Bearer ${userData.data.token}`,
             },
         };
-        axios
-            .get(`http://localhost:5000/message/${chat_id}` , config)
-            .then(({data}) => {
-                setAllMessages(data);
+        fetch(`http://localhost:5000/message/${chat_id}` , {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                ...config.headers,
+            },
+        })
+            .then((response) => {
+                if(!response.ok) {
+                    throw new Error("network not working...");
+                }
+                return response.json();
+            })
+            .then((data) => {
+                setAllMessages(data.messages);
                 setChatUser(data.user.name);
                 setLoaded(true);
+            })
+            .catch((error)=>{
+                console.error("fetched error: ",error);
             });
-    }, [refresh,userData.data.token, chat_id]);
+    }, [refresh, userData?.data?.token, chat_id]);
 
     if (!loaded) {
         return (
@@ -113,7 +137,7 @@ function ChatArea() {
                         .reverse()
                         .map((message, index) => {
                             const sender = message.sender;
-                            const self_id = userData.data._id;
+                            const self_id = userData?.data?._id;
                             if (sender._id === self_id) {
                                 // console.log("I sent it ");
                                 return <MyMessage props={message} key={index}/>;
