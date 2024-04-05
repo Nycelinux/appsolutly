@@ -70,11 +70,21 @@ function SideBar(){
             },
         };
 
-        axios.get("http://localhost:5000/chat/", config).then((response) => {
-            console.log("Data refresh in sidebar ", response.data);
-            setConversations(response.data);
-            // setRefresh(!refresh);
-        });
+        fetch("http://localhost:5000/chat/", config)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("network response not ok");
+                }
+                return response.json();
+            })
+            .then((data)=>{
+                console.log("Data refresh in sidebar ", data);
+                setConversations(data);
+                // setRefresh(!refresh);
+            })
+            .catch((error)=>{
+                console.error("can't fetch conversation due to error: ",error);
+            });
     }, [refresh]);
 
 

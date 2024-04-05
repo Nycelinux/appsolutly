@@ -14,7 +14,7 @@ import protect from "../extraAuthorizationMiddleware.js";
 const router = express.Router();
 
 router.route("/createChat").post(protect, accessChat);
-router.route("/getChat").get(protect, fetchChats);
+router.route("/").get(protect, fetchChats);
 router.route("/createGroup").post(protect, createGroupChat);
 router.route("/fetchGroups").get(protect, fetchGroups);
 router.route("/groupExit").put(protect, groupExit);
