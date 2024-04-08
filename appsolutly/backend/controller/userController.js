@@ -94,12 +94,24 @@ export const fetchAllUsersController=async(req,res)=>{
             ],
         } : {};
 
-        const users = await User.find(keyword).find({
-            _id: {$ne: req.user._id},
-        });
-        res.send(users);
-    }catch (error){
-        console.error("fehler beim abrufen der Benutzer. Fehler: ", error);
-        res.status(500).send("internal Server error!");
-    }
-};
+        /* const users = await User.find(keyword).find({
+             _id: {$ne: req.user._id},
+         });
+         res.send(users);
+     }catch (error){
+         console.error("fehler beim abrufen der Benutzer. Fehler: ", error);
+         res.status(500).send("internal Server error!");
+     }
+ };*/
+            const UserIdLoggedInUser = req.user._id;
+            const users = await User.find({
+                ...keyword,
+                _id: {$ne: UserIdLoggedInUser}
+            });
+            res.send(users);
+        }catch(error)   {
+            console.error("Fehler beim Abrufen der Benutzer: ", error);
+            res.status(500).send("internal server Fehler");
+        }
+    };
+

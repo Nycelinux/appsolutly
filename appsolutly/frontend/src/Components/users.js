@@ -41,7 +41,8 @@ function Users(){
             })
             .then((data) => {
                 console.log("user data from API ", data);
-                setUsers(data);
+                const filteredUsers= data.filter((user)=>user._id !== userData.data._id);//new
+                setUsers(filteredUsers);
             })
             .catch((error) => {
                 console.error("Fetch error:", error);
@@ -70,7 +71,7 @@ const handleUserClick=(userId, username)=>{
                 throw new Error("network not working, not my fault");
             }
             dispatch(sidebarRefreshFun());
-            navigate(`/app/chat/${userId}&${username}`);
+            navigate(`/app/chat/${userId}&${username}`);//vorher und als Trennungszeichen
         })
         .catch((error) => {
             console.error("Fetch error:", error);
@@ -108,7 +109,7 @@ const handleUserClick=(userId, username)=>{
                             whileTap={{scale:0.98}}
                             key={index}
                             className={"listItem"+ (lightTheme? "" : " dark")}
-                            onClick={()=> handleUserClick(user._id)}>
+                            onClick={()=> handleUserClick(user._id, user.name)}>
 
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>I</p>
                             <p className={"conversationTitle"+ (lightTheme? "" : " dark")}>{user.name}</p>
@@ -118,7 +119,7 @@ const handleUserClick=(userId, username)=>{
             </div>
         </motion.div>
     </AnimatePresence>
-    )
+    );
 }
 
 export default Users;

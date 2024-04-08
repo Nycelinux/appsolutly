@@ -4,12 +4,12 @@ import Send from "../assets/images/send.png";
 import MyMessage from "./myMessage";
 import OtherMessage from "./otherMessage";
 import "./mainPart.css";
-import ConversationContainer from "./conversationContainer";
+
 import {useSelector} from "react-redux";
 import {refreshContext} from "./MainPart";
-import axios from "axios";
+
 import {useParams} from "react-router-dom";
-import BaseUri from "../envHelper";
+
 import Skeleton from "@mui/material/Skeleton";
 
 function ChatArea() {
@@ -17,14 +17,16 @@ function ChatArea() {
     const [messageContent, setMessageContent] = useState("");
     const messagesEndRef = useRef(null);
 
-    const {_id}=useParams();
-    const [chat_id, chat_user] = _id.split("&");
+    const {username, id:userId} = useParams();
+    //const [chat_id, chat_user]=userId.split("&");
     const userData = JSON.parse(localStorage.getItem("userData"));
     const [allMessages, setAllMessages] = useState([]);
     const {refresh, setRefresh} = useContext(refreshContext);
 
     const [loaded, setLoaded] = useState(false);
     const [chatUser, setChatUser] = useState("");
+
+
 
 
 
@@ -42,7 +44,7 @@ function ChatArea() {
                 },
                 body: JSON.stringify({
                     content: messageContent,
-                    chatId: chat_id,
+                    chatId: userId,//vorher userId
                 }),
             })
             .then((response) => {
@@ -57,13 +59,17 @@ function ChatArea() {
     };
 
     useEffect(() => {
+        if(!userId){
+            console.log("No chat ID provided");
+            return;
+        }
         console.log("Users refreshed");
         const config = {
             headers: {
                 Authorization: `Bearer ${userData.data.token}`,
             },
         };
-        fetch(`http://localhost:5000/message/${chat_id}` , {
+        fetch(`http://localhost:5000/message/${userId}}` , {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -84,7 +90,7 @@ function ChatArea() {
             .catch((error)=>{
                 console.error("fetched error: ",error);
             });
-    }, [refresh, userData?.data?.token, chat_id]);
+    }, [refresh, userData?.data?.token, userId]);
 
     if (!loaded) {
         return (
@@ -122,9 +128,9 @@ function ChatArea() {
         return (
             <div className={"chatArea" + (lightTheme ? "" : " dark")}>
                 <div className={"chatAreaHeader" + (lightTheme ? "" : " dark")}>
-                    <p className={"conversationIcon" + (lightTheme ? "" : " dark")}>{chat_user[0]}</p>
+                    <p className={"conversationIcon" + (lightTheme ? "" : " dark")}>{chatUser.charAt(0)}</p>
                     <div className={"chatAreaHeaderText" + (lightTheme ? "" : " dark")}>
-                        <p className={"conversationTitle" + (lightTheme ? "" : " dark")}>{chat_user}</p>
+                        <p className={"conversationTitle" + (lightTheme ? "" : " dark")}>{chatUser}</p>
                     </div>
                     <div className={"deleteButton" + (lightTheme ? "" : " dark")}>
                         <a href="#"><img src={Delete} alt="Delete"/></a>
@@ -137,7 +143,7 @@ function ChatArea() {
                         .reverse()
                         .map((message, index) => {
                             const sender = message.sender;
-                            const self_id = userData?.data?._id;
+                            const self_id = userData?.data?.userId;
                             if (sender._id === self_id) {
                                 // console.log("I sent it ");
                                 return <MyMessage props={message} key={index}/>;
