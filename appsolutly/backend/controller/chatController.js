@@ -1,5 +1,6 @@
 import Chat from "../MongoModels/chatModel.js";
 import User from "../MongoModels/userModel.js";
+import Message from "../MongoModels/messageModel.js";
 
 export const accessChat =async (req, res) => {
     const { userId } = req.body;
@@ -47,7 +48,7 @@ export const accessChat =async (req, res) => {
         }
     };
 
-export const fetchChats = async (req, res) => {
+/*export const fetchChats = async (req, res) => {
     try {
         console.log("Fetch Chats API : ", req);
         Chat.find({ users: { $elemMatch: { $eq: req.user._id } } })
@@ -65,6 +66,37 @@ export const fetchChats = async (req, res) => {
     } catch (error) {
         res.status(400);
         throw new Error(error.message);
+    }
+};*/
+export const fetchChats = async (req, res) => {
+    try {
+        const chats = await Chat.find({ users: req.user._id })
+            .populate("latestMessage") // Populate the latest message for each chat
+            .sort({ updatedAt: -1 });
+
+        // Extract the latest message for each chat
+        const latestMessages = chats.map(chat => ({
+            chatId: chat._id,
+            latestMessage: chat.latestMessage
+        }));
+
+        res.status(200).json(latestMessages);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+};
+
+// Fetch all messages for a specific chat
+export const fetchChatMessages = async (req, res) => {
+    try {
+        const messages = await Message.find({ chat: req.params.chatId })
+            .populate("sender")
+            .populate("receiver")
+            .populate("chat");
+
+        res.status(200).json(messages);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
     }
 };
 

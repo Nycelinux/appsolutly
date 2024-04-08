@@ -13,7 +13,7 @@ import {useDispatch, useSelector} from "react-redux";
 import {toggleTheme} from "../Features/SliceTheme";
 import Add from "../assets/images/add.png";
 import home from "../assets/images/home.png";
-
+import { useHistory } from "react-router-dom";
 import {refreshContext} from "./MainPart";
 
 
@@ -31,7 +31,11 @@ function SideBar(){
         logout();
         return <Navigate replace to="/"/>;
     };*/
+    const history = useHistory();
 
+    const handleUserClick = (userId, username) => {
+        history.push(`/chat/${userId}`, { username: username });
+    };
 
    /* useEffect(() => {
         if (user) {
@@ -156,7 +160,7 @@ function SideBar(){
             <div className={"sideBar-lastChat"+ (lightTheme? "" : " dark")}>
                 {conversations.map((conversation,index)=> {
                     return (
-                        <div key={index} className="conversationContainer" onClick={()=>navigate("chat/" + conversation._id + "&" + conversation.users[1].name)}>
+                        <div key={index} className="conversationContainer" onClick={()=>handleUserClick(conversation._id, conversation.users[1].name)}>
                             <p className={"conversationIcon"+ (lightTheme? "" : " dark")}>{conversation.users[1].name[0]}</p>
                             <p className={"conversationTitle"+ (lightTheme? "" : " dark")}>{conversation.users[1].name}</p>
                             {conversation.latestMessage===undefined?(

@@ -4,7 +4,7 @@ import {
     fetchChats,
     fetchGroups,
     createGroupChat,
-    groupExit
+    groupExit, fetchChatMessages
 
 } from '../controller/chatController.js';
 
@@ -15,6 +15,7 @@ const router = express.Router();
 
 router.route("/createChat").post(protect, accessChat);
 router.route("/").get(protect, fetchChats);
+router.route("/:chatId/messages").get(protect, fetchChatMessages); // Neue Route für fetchChatMessages
 router.route("/createGroup").post(protect, createGroupChat);
 router.route("/fetchGroups").get(protect, fetchGroups);
 router.route("/groupExit").put(protect, groupExit);

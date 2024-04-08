@@ -16,7 +16,7 @@ export const allMessages = expressAsyncHandler(async (req, res) => {
     }
 });
 
-export const sendMessage = expressAsyncHandler(async (req, res) => {
+/*export const sendMessage = expressAsyncHandler(async (req, res) => {
     const { content, chatId } = req.body;
 
     if (!content || !chatId) {
@@ -49,3 +49,22 @@ export const sendMessage = expressAsyncHandler(async (req, res) => {
         throw new Error(error.message);
     }
 });
+*/
+
+export const sendMessage = async (req, res) => {
+    try {
+        const { content, chatId } = req.body;
+        const newMessage = await Message.create({
+            sender: req.user._id,
+            content,
+            chat: chatId
+        });
+
+        // Update the latestMessage field of the chat with the new message
+        await Chat.findByIdAndUpdate(chatId, { latestMessage: newMessage._id });
+
+        res.status(201).json(newMessage);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+};
