@@ -15,8 +15,7 @@ import Add from "../assets/images/add.png";
 import home from "../assets/images/home.png";
 
 import {refreshContext} from "./MainPart";
-import axios from "axios";
-import BaseUri from "../envHelper";
+
 
 function SideBar(){
     const dispatch=useDispatch();
@@ -56,9 +55,10 @@ function SideBar(){
             fetchUserData();
         }
     }, [user]);*/
-    if (!userData) {
+    /*if (!userData) {
         console.log("User not Authenticated");
         navigate("/");
+        return null;
     }
 
     const user = userData.data;
@@ -85,8 +85,43 @@ function SideBar(){
             .catch((error)=>{
                 console.error("can't fetch conversation due to error: ",error);
             });
-    }, [refresh]);
+    }, [refresh]);*/
+    if (!userData) {
+        return null;
+    }
+    const user = userData.data;
 
+    useEffect(() => {
+        if (!userData) {
+            console.log("User not Authenticated");
+            navigate("/");
+        } else {
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${user.token}`,
+                },
+            };
+
+            fetch("http://localhost:5000/chat/", config)
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("network response not ok");
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    console.log("Data refresh in sidebar ", data);
+                    setConversations(data);
+                })
+                .catch((error) => {
+                    console.error("can't fetch conversation due to error: ", error);
+                });
+        }
+    }, [refresh, navigate, userData, user]);
+
+    if (!userData) {
+        return null;
+    }
 
 
     return(

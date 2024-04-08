@@ -73,9 +73,12 @@ function ChatArea() {
     };
 
     useEffect(()=>{
+        if(!userData){
+            return;
+        }
             fetchChatData();
         },
-    [userId,refresh]);
+    [userId,refresh, userData]);
 
     /*useEffect(() => {
         if(!userId){
