@@ -27,38 +27,57 @@ function ChatArea() {
     const [chatUser, setChatUser] = useState("");
 
 
-
-
-
-    const sendMessage = () => {
-        const config = {
-            headers: {
-                Authorization: `Bearer ${userData.data.token}`,
-            },
-        };
-        fetch("http://localhost:5000/message/", {
+    const fetchChatData=async ()=>{
+        try{
+            const response= await fetch("http://localhost:5000/chat/createChat", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    ...config.headers,
+                    Authorization: `Bearer ${userData.data.token}`,
+                },
+                body: JSON.stringify({userId}),
+            });
+            const data=await response.json();
+            setAllMessages(data.messages);
+            setChatUser(data.user.name);
+            setLoaded(true);
+        }catch(error){
+            console.error("fetched error chat data: ", error);
+        }
+    };
+
+
+
+    const sendMessage = async() => {
+       try{
+           const response= await fetch("http://localhost:5000/message/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${userData.data.token}`,
                 },
                 body: JSON.stringify({
                     content: messageContent,
                     chatId: userId,//vorher userId
                 }),
-            })
-            .then((response) => {
+            });
                 if(!response.ok){
                     throw new Error("network not working...");
                 }
                 console.log("Message Fired");
-            })
-            .catch((error)=>{
+                setMessageContent("");
+                setRefresh(!refresh);
+            }catch(error){
                 console.error("fetched error: ", error);
-            });
+            }
     };
 
-    useEffect(() => {
+    useEffect(()=>{
+            fetchChatData();
+        },
+    [userId,refresh]);
+
+    /*useEffect(() => {
         if(!userId){
             console.log("No chat ID provided");
             return;
@@ -90,7 +109,7 @@ function ChatArea() {
             .catch((error)=>{
                 console.error("fetched error: ",error);
             });
-    }, [refresh, userData?.data?.token, userId]);
+    }, [refresh, userData?.data?.token, userId]);*/
 
     if (!loaded) {
         return (

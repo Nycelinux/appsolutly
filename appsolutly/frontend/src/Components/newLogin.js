@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import logo from "../assets/images/live-chat.png";
 import { Backdrop, Button, CircularProgress, TextField } from "@mui/material";
-import axios from "axios";
+
 import { useNavigate } from "react-router-dom";
 import Toast from "./alert.js";
 import "./newLogin.css";
@@ -20,7 +20,7 @@ function NewLogin() {
         setData({ ...data, [e.target.name]: e.target.value });
     };
 
-    const loginHandler = async (e) => {
+   /* const loginHandler = async (e) => {
         setLoading(true);
         console.log(data);
         try {
@@ -48,8 +48,40 @@ function NewLogin() {
         }
         setLoading(false);
     };
+*/
 
-    const signUpHandler = async () => {
+    const loginHandler = async (e) => {
+        setLoading(true);
+        try {
+            const config = {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            };
+
+            const response = await fetch("http://localhost:5000/user/login/", config);
+            if (!response.ok) {
+                throw new Error("Invalid User name or Password");
+            }
+
+            const responseData = await response.json();
+            console.log("Login : ", responseData);
+            setLogInStatus({ msg: "Success", key: Math.random() });
+            setLoading(false);
+            localStorage.setItem("userData", JSON.stringify(responseData));
+            navigate("/app/home");
+        } catch (error) {
+            setLogInStatus({
+                msg: error.message,
+                key: Math.random(),
+            });
+        }
+        setLoading(false);
+    };
+
+    /*const signUpHandler = async () => {
         setLoading(true);
         try {
             const config = {
@@ -67,6 +99,47 @@ function NewLogin() {
             setSignInStatus({ msg: "Success", key: Math.random() });
             navigate("/app");
             localStorage.setItem("userData", JSON.stringify(response));
+            setLoading(false);
+        } catch (error) {
+            console.log(error);
+            if (error.response.status === 405) {
+                setLogInStatus({
+                    msg: "User with this email ID already Exists",
+                    key: Math.random(),
+                });
+            }
+            if (error.response.status === 406) {
+                setLogInStatus({
+                    msg: "User Name already Taken, Please take another one",
+                    key: Math.random(),
+                });
+            }
+            setLoading(false);
+        }
+    };*/
+
+
+    const signUpHandler = async () => {
+        setLoading(true);
+        try {
+            const config = {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            };
+
+            const response = await fetch("http://localhost:5000/user/signup/", config);
+            if (!response.ok) {
+                throw new Error("Failed to sign up");
+            }
+
+            const responseData = await response.json();
+            console.log(responseData);
+            setSignInStatus({ msg: "Success", key: Math.random() });
+            navigate("/app");
+            localStorage.setItem("userData", JSON.stringify(responseData));
             setLoading(false);
         } catch (error) {
             console.log(error);
