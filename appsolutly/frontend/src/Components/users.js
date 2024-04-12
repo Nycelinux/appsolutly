@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { refreshContext } from "./MainPart";
 import refreshButton from "../assets/images/refreshButton.png";
+import {sidebarRefreshFun} from "../Features/sideBarRefresh";
 
 function Users() {
     const lightTheme = useSelector((state) => state.themeKey);
@@ -16,34 +17,42 @@ function Users() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
-    if (!userData) {
+    if (!userData) { 
         console.log("user not authenticated");
         navigate(-1);
     }
 
     useEffect(() => {
         console.log("users refreshed");
-        const config = {
-            headers: {
-                Authorization: `Bearer ${userData.data.token}`,
-            },
-        };
-        fetch("http://localhost:5000/user/fetchUsers", config)
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error("Network response was not ok");
-                }
-                return response.json();
-            })
-            .then((data) => {
-                console.log("user data from API ", data);
-                const filteredUsers = data.filter((user) => user._id !== userData.data._id);
-                setUsers(filteredUsers);
-            })
-            .catch((error) => {
-                console.error("Fetch error:", error);
-            });
+        if (!userData) {
+            console.log("User not Authenticated");
+            navigate("/");
+        } else {
+            const user = userData.data;
+            console.log("Users refreshed : ", user.token);
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${user.token}`,
+                },
+            };
+            fetch("http://localhost:5000/user/fetchUsers", config)
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    console.log("user data from API ", data);
+                    const filteredUsers = data.filter((user) => user._id !== userData.data._id);
+                    setUsers(filteredUsers);
+                })
+                .catch((error) => {
+                    console.error("Fetch error:", error);
+                });
+        }
     }, [refresh]);
+
 
     const handleUserClick = (userId, username) => {
         console.log("creating chat with user Id: ", userId);

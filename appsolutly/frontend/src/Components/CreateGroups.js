@@ -3,8 +3,7 @@ import "./CreateGroups.css";
 import addGroup from "../assets/images/groupAdd.png";
 import {useSelector} from "react-redux";
 import {useNavigate} from "react-router-dom";
-import axios from "axios";
-import BaseUri from "../envHelper";
+
 import {Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle} from "@mui/material";
 import Button from "@mui/material/Button";
 

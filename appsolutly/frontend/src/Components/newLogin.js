@@ -20,36 +20,6 @@ function NewLogin() {
         setData({ ...data, [e.target.name]: e.target.value });
     };
 
-   /* const loginHandler = async (e) => {
-        setLoading(true);
-        console.log(data);
-        try {
-            const config = {
-                headers: {
-                    "Content-type": "application/json",
-                },
-            };
-
-            const response = await axios.post(
-                "http://localhost:5000/user/login/",
-                data,
-                config
-            );
-            console.log("Login : ", response);
-            setLogInStatus({ msg: "Success", key: Math.random() });
-            setLoading(false);
-            localStorage.setItem("userData", JSON.stringify(response));
-            navigate("/app/home");
-        } catch (error) {
-            setLogInStatus({
-                msg: "Invalid User name or Password",
-                key: Math.random(),
-            });
-        }
-        setLoading(false);
-    };
-*/
-
     const loginHandler = async (e) => {
         setLoading(true);
         try {
@@ -80,44 +50,6 @@ function NewLogin() {
         }
         setLoading(false);
     };
-
-    /*const signUpHandler = async () => {
-        setLoading(true);
-        try {
-            const config = {
-                headers: {
-                    "Content-type": "application/json",
-                },
-            };
-
-            const response = await axios.post(
-                "http://localhost:5000/user/signup/",
-                data,
-                config
-            );
-            console.log(response);
-            setSignInStatus({ msg: "Success", key: Math.random() });
-            navigate("/app");
-            localStorage.setItem("userData", JSON.stringify(response));
-            setLoading(false);
-        } catch (error) {
-            console.log(error);
-            if (error.response.status === 405) {
-                setLogInStatus({
-                    msg: "User with this email ID already Exists",
-                    key: Math.random(),
-                });
-            }
-            if (error.response.status === 406) {
-                setLogInStatus({
-                    msg: "User Name already Taken, Please take another one",
-                    key: Math.random(),
-                });
-            }
-            setLoading(false);
-        }
-    };*/
-
 
     const signUpHandler = async () => {
         setLoading(true);
@@ -216,8 +148,8 @@ function NewLogin() {
                                     setShowLogin(false);
                                 }}
                             >
-                Sign Up
-              </span>
+                                Sign Up
+                            </span>
                         </p>
                         {logInStatus ? (
                             <Toast key={logInStatus.key} message={logInStatus.msg} />
@@ -283,8 +215,8 @@ function NewLogin() {
                                     setShowLogin(true);
                                 }}
                             >
-                Log in
-              </span>
+                                Log in
+                            </span>
                         </p>
                         {signInStatus ? (
                             <Toast key={signInStatus.key} message={signInStatus.msg} />
